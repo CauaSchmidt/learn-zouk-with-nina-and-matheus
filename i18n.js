@@ -112,9 +112,11 @@ window.I18N = {
     "lang.label": "Idioma",
     "menu.ig": "@ninaandmatheus no Instagram",
 
-    "hero.title": "Aprenda Zouk Brasileiro e Lambada com Nina&nbsp;&amp;&nbsp;Matheus",
-    "hero.lead": "Professores, bailarinos e coreógrafos de Campinas. Damos aula em festivais de mais de 20 países e em aulas particulares por onde a turnê passa.",
+    "hero.title": "Leve Nina&nbsp;&amp;&nbsp;Matheus para o seu festival",
+    "hero.lead": "Professores, bailarinos e coreógrafos de Zouk Brasileiro e Lambada, de Campinas. Workshops para todos os níveis, shows, DJ sets e jurados de competição, em festivais de mais de 20 países.",
     "hero.cta": "Ver formas de aprender",
+    "hero.dates": "Ver datas livres",
+    "cta.inviteShort": "Convide a gente",
     "stages.label": "Palcos por onde passamos",
 
     "learn.title": "Três jeitos de dançar com a gente",
@@ -241,9 +243,11 @@ window.I18N = {
     "lang.label": "Idioma",
     "menu.ig": "@ninaandmatheus en Instagram",
 
-    "hero.title": "Aprende Zouk Brasileño y Lambada con Nina&nbsp;&amp;&nbsp;Matheus",
-    "hero.lead": "Profesores, bailarines y coreógrafos de Campinas, Brasil. Enseñamos en festivales de más de 20 países y en clases privadas allí donde nos lleve la gira.",
+    "hero.title": "Lleva a Nina&nbsp;&amp;&nbsp;Matheus a tu festival",
+    "hero.lead": "Profesores, bailarines y coreógrafos de Zouk Brasileño y Lambada, de Campinas, Brasil. Talleres para todos los niveles, shows, DJ sets y jurado de competencias, en festivales de más de 20 países.",
     "hero.cta": "Ver formas de aprender",
+    "hero.dates": "Ver fechas libres",
+    "cta.inviteShort": "Invítanos",
     "stages.label": "Escenarios donde hemos enseñado",
 
     "learn.title": "Tres formas de bailar con nosotros",
