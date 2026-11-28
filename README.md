@@ -23,7 +23,7 @@ Edite só o `data.js`. As instruções estão no começo do arquivo.
 - **Próxima parada e "Estamos aqui":** o cartão de destaque e o ponto vermelho no mapa mudam sozinhos pela data. O ponto vermelho aparece da segunda-feira da semana do evento até o último dia dele. Para ver como vai ficar numa data, abra o site com `?today=2026-12-04` no final do endereço.
 - **Cursos:** ficam na lista `products`, com o link de compra no Lab.
 - **WhatsApp:** o número principal (`whatsapp`, no `data.js`) é do Matheus. O da Nina (`whatsappNina`) recebe o que é só dela: dúvidas do Nina's Team e aula particular em evento marcado com `instructor: "nina"`.
-- **Idiomas e Google:** o site tem três endereços, um por idioma: `/` (inglês), `/pt/` e `/es/`. É o mesmo `index.html` (veja `_redirects`), e o idioma vem do endereço. O `sitemap.xml` lista os três para o Google. Ao mudar o conteúdo, atualize o `lastmod` do sitemap.
+- **Idiomas e Google:** o site tem três endereços, um por idioma: `/` (inglês), `/pt/` e `/es/`. É o mesmo `index.html`, copiado para as pastas `pt/` e `es/` na hora de publicar, e o idioma vem do endereço. O `sitemap.xml` lista os três para o Google. Ao mudar o conteúdo, atualize o `lastmod` do sitemap.
 - **Nina's Team:** o botão abre o Instagram da Nina (audição). Se um dia tiver link de inscrição, coloque em `mentoring.url`.
 
 ## Ao publicar uma mudança
@@ -63,3 +63,4 @@ npx serve .
 - Fontes: em `fonts/` (Anybody e Newsreader), carregadas pelo `styles.css`. O site não usa mais o Google Fonts.
 - `_headers`: cabeçalhos de segurança (CSP) e cache. Se o pequeno script do `<head>` mudar, recalcular o hash sha256 que está lá.
 - Ao montar o zip para a Cloudflare no Windows, usar `tar -a -cf site.zip ...` (o Compress-Archive grava as pastas com barra invertida e quebra os caminhos).
+- Antes de zipar, copie o `index.html` para `pt/index.html` e `es/index.html` dentro da pasta que vai para a Cloudflare (são as páginas em português e espanhol) e inclua `pt` e `es` no zip.
