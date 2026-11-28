@@ -18,11 +18,27 @@
 
   /* ================= Idioma ================= */
   var LOCALES = { en: "en-US", pt: "pt-BR", es: "es-ES" };
-  var lang = "en";
-  try {
-    var saved = localStorage.getItem("lz-lang");
-    if (saved && LOCALES[saved]) lang = saved;
-  } catch (e) { /* sem armazenamento: fica em inglês */ }
+  // Cada idioma tem o seu endereço (o Google indexa os três): / inglês, /pt/ português, /es/ espanhol
+  var PATHS = { en: "/", pt: "/pt/", es: "/es/" };
+  var pathLang = (/^\/(pt|es)(\/|$)/.exec(location.pathname) || [])[1] || null;
+  var lang = pathLang || "en";
+  if (!pathLang) {
+    try {
+      var saved = localStorage.getItem("lz-lang");
+      if (saved && LOCALES[saved]) lang = saved;
+    } catch (e) { /* sem armazenamento: fica em inglês */ }
+  }
+  var canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  document.head.appendChild(canonical);
+  function syncUrl() {
+    var path = PATHS[lang];
+    canonical.href = "https://learnzouk.com" + path;
+    // Só troca o endereço nas páginas de idioma (/, /pt/, /es/)
+    if (location.pathname !== path && history.replaceState && /^\/((pt|es)\/?)?$/.test(location.pathname)) {
+      history.replaceState(null, "", path + location.search + location.hash);
+    }
+  }
 
   function t(key, vars) {
     var s = (I18N[lang] && I18N[lang][key]);
@@ -617,6 +633,35 @@
     }
   })();
 
+  /* ================= Dados para o Google: próximos eventos ================= */
+  (function eventSchema() {
+    var up = events.filter(function (e) { return parse(e.endDate) >= today && e.location; });
+    if (!up.length) return;
+    var graph = up.map(function (e) {
+      var parts = e.location.split(",");
+      return {
+        "@type": "DanceEvent",
+        name: e.name,
+        description: e.name + " with Nina & Matheus (Brazilian Zouk and Lambada workshops)",
+        startDate: e.startDate,
+        endDate: e.endDate,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: {
+          "@type": "Place", name: e.location,
+          address: { "@type": "PostalAddress", addressLocality: parts[0].trim(), addressCountry: (parts[1] || parts[0]).trim() }
+        },
+        performer: { "@type": "PerformingGroup", name: "Nina & Matheus", url: "https://learnzouk.com/" },
+        image: "https://learnzouk.com/img/og-duo.jpg",
+        url: e.link || "https://learnzouk.com/#calendar"
+      };
+    });
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+    document.head.appendChild(s);
+  })();
+
   var monthsEl = $("#months");
   var indexEl = $("#cal-index");
   var nextStopEl = $("#next-stop");
@@ -818,6 +863,7 @@
     renderPlaylist();
     updatePlayerText();
     fitAll();
+    syncUrl();
     if (save) { try { localStorage.setItem("lz-lang", next); } catch (e) { /* ignora */ } }
   }
   $$(".lang button").forEach(function (b) {

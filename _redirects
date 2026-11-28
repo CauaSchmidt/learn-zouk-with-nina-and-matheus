@@ -4,3 +4,9 @@
 /contact        /#contact         301
 /courses        /#courses         301
 /school         https://lab.dance/n&m   301
+
+# Páginas em português e espanhol: mesmo index.html, o idioma vem do endereço
+/pt             /pt/              301
+/es             /es/              301
+/pt/            /index.html       200
+/es/            /index.html       200

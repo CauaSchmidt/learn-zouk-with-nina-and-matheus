@@ -8,8 +8,8 @@
 */
 window.I18N = {
   en: {
-    "meta.title": "Learn Zouk with Nina & Matheus | Brazilian Zouk & Lambada",
-    "meta.description": "Learn Brazilian Zouk and Lambada with Nina & Matheus: teachers, performers and choreographers from Campinas, Brazil. Private lessons, workshops, online courses and mentoring.",
+    "meta.title": "Nina & Matheus | Brazilian Zouk & Lambada Teachers",
+    "meta.description": "Nina Darbello & Matheus Franco: Brazilian Zouk and Lambada workshops, shows, DJ sets and private lessons at festivals in 20+ countries. Invite them to your event.",
     "menu.open": "Menu",
     "menu.close": "Close",
     "wa.hello": "Hi Nina & Matheus!",
@@ -53,8 +53,8 @@ window.I18N = {
   },
 
   pt: {
-    "meta.title": "Aprenda Zouk com Nina & Matheus | Zouk Brasileiro e Lambada",
-    "meta.description": "Aprenda Zouk Brasileiro e Lambada com Nina & Matheus: professores, bailarinos e coreógrafos de Campinas. Aulas particulares, workshops, cursos online e mentoria.",
+    "meta.title": "Nina & Matheus | Professores de Zouk Brasileiro e Lambada",
+    "meta.description": "Nina Darbello e Matheus Franco: workshops, shows, DJ sets e aulas particulares de Zouk Brasileiro e Lambada em festivais de mais de 20 países. Convide para o seu evento.",
     "menu.open": "Menu",
     "menu.close": "Fechar",
     "wa.hello": "Oi Nina e Matheus!",
@@ -189,8 +189,8 @@ window.I18N = {
   },
 
   es: {
-    "meta.title": "Aprende Zouk con Nina & Matheus | Zouk Brasileño y Lambada",
-    "meta.description": "Aprende Zouk Brasileño y Lambada con Nina & Matheus: profesores, bailarines y coreógrafos de Campinas, Brasil. Clases privadas, workshops, cursos online y mentoría.",
+    "meta.title": "Nina & Matheus | Profesores de Zouk Brasileño y Lambada",
+    "meta.description": "Nina Darbello y Matheus Franco: talleres, shows, DJ sets y clases privadas de Zouk Brasileño y Lambada en festivales de más de 20 países. Invítalos a tu evento.",
     "menu.open": "Menú",
     "menu.close": "Cerrar",
     "wa.hello": "¡Hola Nina y Matheus!",
