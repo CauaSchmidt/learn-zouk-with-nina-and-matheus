@@ -947,3 +947,8 @@ h2 { font-size: clamp(36px, 5vw, 68px); font-stretch: 112%; line-height: 1.02; }
 .hero-watch-icon svg { width: 15px; height: 15px; margin-left: 2px; fill: currentColor; transition: fill .3s; }
 .hero-watch:hover .hero-watch-icon { background: var(--fg); border-color: var(--fg); transform: scale(1.08); }
 .hero-watch:hover .hero-watch-icon svg { fill: var(--bg); }
+
+/* Nina's Team: audição e link de dúvidas */
+.mentor-audition { margin: -6px 0 22px; font-size: 16px; }
+.mentor-audition strong { font-family: var(--font-display); font-weight: 650; }
+.mentor-ask { display: inline-block; margin: 14px 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 14.5px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

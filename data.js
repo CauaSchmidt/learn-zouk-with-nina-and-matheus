@@ -95,8 +95,8 @@ window.SITE = {
     }
   ],
 
-  // Mentoria (Choreo Journey). Quando tiver o link do Lab, coloque em "url".
-  // Sem link, o botão abre o WhatsApp.
+  // Nina's Team. Se um dia tiver link de inscrição, coloque em "url".
+  // Sem link, o botão abre o Instagram da Nina, onde ela posta a coreografia-desafio da audição.
   mentoring: { url: "" },
 
   events: [
