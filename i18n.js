@@ -174,7 +174,7 @@ window.I18N = {
     "watch.more": "Mais vídeos no YouTube",
 
     "contact.title": "<span>Bora</span> <span>dançar</span>",
-    "contact.lead": "Dúvidas sobre aulas, aulas particulares ou sobre levar a gente para o seu evento? Manda uma mensagem que a gente responde.",
+    "contact.lead": "Quer levar a gente para o seu festival? Conta a cidade e as datas. Para aulas e aulas particulares, é só mandar mensagem também.",
     "contact.wa": "Chamar no WhatsApp",
     "contact.email": "Enviar e-mail",
     "contact.emailLabel": "E-mail",
@@ -305,7 +305,7 @@ window.I18N = {
     "watch.more": "Más videos en YouTube",
 
     "contact.title": "<span>¡A</span> <span>bailar!</span>",
-    "contact.lead": "¿Preguntas sobre clases, clases privadas o sobre llevarnos a tu evento? Escríbenos y te respondemos.",
+    "contact.lead": "¿Quieres llevarnos a tu festival? Cuéntanos la ciudad y las fechas. Para clases y clases privadas, también puedes escribirnos.",
     "contact.wa": "Escríbenos por WhatsApp",
     "contact.email": "Enviar un email",
     "contact.emailLabel": "Email",
