@@ -793,6 +793,10 @@
     if (document.startViewTransition && !reduceMotion.matches) quiet(document.startViewTransition(swap));
     else swap();
   });
+  // "Watch the show" no topo: rola até os vídeos e já toca o primeiro (o show)
+  $("#hero-watch").addEventListener("click", function () {
+    if (current !== 0 || !$("iframe", player)) selectVideo(0, true);
+  });
   player.addEventListener("click", function (e) {
     if (e.target.closest(".player-play")) renderPlayer(current, true);
   });

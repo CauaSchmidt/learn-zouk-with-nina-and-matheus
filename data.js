@@ -130,14 +130,15 @@ window.SITE = {
     { name: "Zouk Town", location: "Lyon, France" }
   ],
 
+  // O primeiro da lista é o que aparece no player (e o do botão "Watch the show" no topo)
   videos: [
-    { id: "RkggR4Wsbqk", title: "Zouk Town 2022 Demo",
-      description: { en: "Demonstration at Zouk Town, Lyon, France", pt: "Demonstração no Zouk Town, Lyon, França", es: "Demostración en Zouk Town, Lyon, Francia" } },
-    { id: "Dg7sG2s6sd4", title: "BDF 2022 Demo",
-      description: { en: "Demonstration at Brazilian Dance Festival, Amsterdam", pt: "Demonstração no Brazilian Dance Festival, Amsterdã", es: "Demostración en el Brazilian Dance Festival, Ámsterdam" } },
-    { id: "h5p7bwqecn0", title: "I Have Nothing (BDF 2022)",
-      description: { en: "Choreography at Brazilian Dance Festival, Netherlands", pt: "Coreografia no Brazilian Dance Festival, Holanda", es: "Coreografía en el Brazilian Dance Festival, Países Bajos" } },
-    { id: "VGztJuwu-gw", title: "No Lie (ZoukTime 2022)",
-      description: { en: "Performance at ZoukTime, Czech Republic", pt: "Apresentação no ZoukTime, República Tcheca", es: "Presentación en ZoukTime, República Checa" } }
+    { id: "xe56teA5o4g", title: "Baila Mundo (BDF Amsterdam 2023)",
+      description: { en: "Show at Brazilian Dance Festival, Amsterdam", pt: "Show no Brazilian Dance Festival, Amsterdã", es: "Show en el Brazilian Dance Festival, Ámsterdam" } },
+    { id: "smGRd1Exxo4", title: "Portugal Zouk Festival 2025",
+      description: { en: "Performance at Portugal Zouk Festival", pt: "Apresentação no Portugal Zouk Festival", es: "Presentación en el Portugal Zouk Festival" } },
+    { id: "3rEzYgNMcGA", title: "Swipe Right (Elevation Zouk Festival 2024)",
+      description: { en: "Choreography at Elevation Zouk Festival, Denver", pt: "Coreografia no Elevation Zouk Festival, Denver", es: "Coreografía en el Elevation Zouk Festival, Denver" } },
+    { id: "0zG46s2L8Gw", title: "One Zouk 2024",
+      description: { en: "Brazilian Zouk at One Zouk Brazilian Congress, São Paulo", pt: "Zouk Brasileiro no One Zouk Brazilian Congress, São Paulo", es: "Zouk Brasileño en el One Zouk Brazilian Congress, São Paulo" } }
   ]
 };

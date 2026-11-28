@@ -116,6 +116,7 @@ window.I18N = {
     "hero.lead": "Professores, bailarinos e coreógrafos de Zouk Brasileiro e Lambada, de Campinas. Workshops para todos os níveis, shows, DJ sets e jurados de competição, em festivais de mais de 20 países.",
     "hero.cta": "Ver formas de aprender",
     "hero.dates": "Ver datas livres",
+    "hero.watch": "Assista ao show",
     "cta.inviteShort": "Convide a gente",
     "stages.label": "Palcos por onde passamos",
 
@@ -247,6 +248,7 @@ window.I18N = {
     "hero.lead": "Profesores, bailarines y coreógrafos de Zouk Brasileño y Lambada, de Campinas, Brasil. Talleres para todos los niveles, shows, DJ sets y jurado de competencias, en festivales de más de 20 países.",
     "hero.cta": "Ver formas de aprender",
     "hero.dates": "Ver fechas libres",
+    "hero.watch": "Mira el show",
     "cta.inviteShort": "Invítanos",
     "stages.label": "Escenarios donde hemos enseñado",
 
