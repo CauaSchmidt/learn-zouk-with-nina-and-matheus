@@ -68,8 +68,10 @@
   }
 
   /* ================= WhatsApp ================= */
-  function waLink(message) {
-    return "https://wa.me/" + S.contact.whatsapp + "?text=" + encodeURIComponent(message);
+  // to = "nina" manda para o WhatsApp da Nina; o resto vai para o principal (Matheus)
+  function waLink(message, to) {
+    var num = to === "nina" && S.contact.whatsappNina ? S.contact.whatsappNina : S.contact.whatsapp;
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(message);
   }
   var mentorCta = $("#mentor-cta");
   if (S.mentoring && S.mentoring.url) {
@@ -78,9 +80,15 @@
     mentorCta.target = "_blank";
     mentorCta.rel = "noopener";
   }
+  // Aula particular num evento: só a Nina vai para o WhatsApp dela; só o Matheus, com "Oi Matheus"
+  function privateWa(e, date) {
+    var where = e.name + (e.location ? " (" + e.location + ")" : "");
+    var key = e.instructor === "nina" ? "wa.privateAtNina" : e.instructor === "matheus" ? "wa.privateAtMatheus" : "wa.privateAt";
+    return waLink(t(key, { event: where, date: date }), e.instructor);
+  }
   function applyWhatsApp() {
     $$("[data-wa]").forEach(function (a) {
-      a.href = waLink(t(a.getAttribute("data-wa")));
+      a.href = waLink(t(a.getAttribute("data-wa")), a.getAttribute("data-wa-to"));
       a.target = "_blank";
       a.rel = "noopener";
     });
@@ -460,7 +468,6 @@
     var close = '<button class="tour-map-close" type="button" aria-label="' + esc(t("map.close")) + '">×</button>';
     if (p.event) {
       var e = p.event;
-      var where = e.name + (e.location ? " (" + e.location + ")" : "");
       var links = "";
       if (e.link) links += '<a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("cal.site")) + "</a>";
       if (e.instagram) links += '<a href="' + esc(e.instagram) + '" target="_blank" rel="noopener">' + esc(t("cal.instagram")) + "</a>";
@@ -468,7 +475,7 @@
       return close + kicker +
         "<h4>" + esc(e.name) + "</h4>" +
         "<p>" + esc(e.location) + " · " + esc(rangeYear(e)) + "</p>" +
-        '<div class="wk-actions"><a class="wk-private" href="' + esc(waLink(t("wa.privateAt", { event: where, date: rangeYear(e) }))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a></div>" +
+        '<div class="wk-actions"><a class="wk-private" href="' + esc(privateWa(e, rangeYear(e))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a></div>" +
         (links ? '<div class="wk-links">' + links + "</div>" : "");
     }
     var list = (p.names || []).map(function (nm) { return "<li>" + esc(nm) + "</li>"; }).join("");
@@ -623,9 +630,8 @@
       ? '<details class="wk-more"><summary>' + esc(t("cal.more")) + '</summary><div class="wk-more-links">' + links + "</div></details>"
       : "";
     var past = parse(e.endDate) < today;
-    var where = e.name + (e.location ? " (" + e.location + ")" : "");
     var privateLink = past ? "" :
-      '<a class="wk-private" href="' + esc(waLink(t("wa.privateAt", { event: where, date: range + (lang === "en" ? ", " : " ") + parse(e.endDate).getFullYear() }))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>";
+      '<a class="wk-private" href="' + esc(privateWa(e, range + (lang === "en" ? ", " : " ") + parse(e.endDate).getFullYear())) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>";
     return '<div class="wk-event">' +
       '<p class="wk-name">' + esc(e.name) + "</p>" +
       (e.location ? '<p class="wk-place">' + esc(e.location) + "</p>" : "") +
@@ -671,7 +677,6 @@
       var live = isLive(next);
       var started = today >= start;
       var dates = rangeYear(next);
-      var where = next.name + (next.location ? " (" + next.location + ")" : "");
       var then = up[1];
       nextStopEl.hidden = false;
       nextStopEl.classList.toggle("is-live", live);
@@ -686,7 +691,7 @@
             (then.location ? " · " + esc(then.location) : "") + " · " + esc(rangeLabel(parse(then.startDate), parse(then.endDate))) + "</p>" : "") +
         "</div>" +
         '<div class="next-actions">' +
-          '<a class="btn" href="' + esc(waLink(t("wa.privateAt", { event: where, date: dates }))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>" +
+          '<a class="btn" href="' + esc(privateWa(next, dates)) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>" +
           '<button type="button" class="btn btn-ghost next-event" data-month="' + start.getFullYear() + "-" + (start.getMonth() + 1) + '">' + esc(t("cal.see")) + "</button>" +
         "</div>";
     } else {

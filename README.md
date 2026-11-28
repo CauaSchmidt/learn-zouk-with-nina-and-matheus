@@ -22,6 +22,7 @@ Edite só o `data.js`. As instruções estão no começo do arquivo.
 - **Mapa da turnê:** usa os mesmos eventos. A cidade precisa estar em `places` (no `data.js`) com latitude e longitude; cidade sem coordenada fica fora do mapa, mas continua no calendário.
 - **Próxima parada e "Estamos aqui":** o cartão de destaque e o ponto vermelho no mapa mudam sozinhos pela data. O ponto vermelho aparece da segunda-feira da semana do evento até o último dia dele. Para ver como vai ficar numa data, abra o site com `?today=2026-12-04` no final do endereço.
 - **Cursos:** ficam na lista `products`, com o link de compra no Lab.
+- **WhatsApp:** o número principal (`whatsapp`, no `data.js`) é do Matheus. O da Nina (`whatsappNina`) recebe o que é só dela: dúvidas do Nina's Team e aula particular em evento marcado com `instructor: "nina"`.
 - **Nina's Team:** o botão abre o Instagram da Nina (audição). Se um dia tiver link de inscrição, coloque em `mentoring.url`.
 
 ## Ao publicar uma mudança

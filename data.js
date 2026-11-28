@@ -20,8 +20,12 @@
 */
 window.SITE = {
   contact: {
+    // WhatsApp principal (Matheus): convites, aulas e contato geral
     whatsapp: "5519992955198",
     phoneLabel: "+55 19 99295-5198",
+    // WhatsApp da Nina: tudo que for só dela (Nina's Team, aula particular em evento só com a Nina)
+    whatsappNina: "5519989602696",
+    phoneLabelNina: "+55 19 98960-2696",
     email: "ninaandmatheus@gmail.com",
     instagram: "ninaandmatheus"
   },
