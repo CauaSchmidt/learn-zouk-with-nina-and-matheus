@@ -107,7 +107,7 @@ window.SITE = {
     { startDate: "2026-12-17", endDate: "2026-12-22", name: "One Zouk Brazilian Congress", location: "São Paulo, Brazil", isLocation: false, instructor: "both" },
 
     // ---- 2027 ----
-    { startDate: "2027-01-15", endDate: "2027-01-17", name: "International Zouk Congress (IZC)", location: "São Paulo, Brazil", isLocation: false, instructor: "both" },
+    { startDate: "2027-01-12", endDate: "2027-01-18", name: "International Zouk Congress (IZC)", location: "São Paulo, Brazil", isLocation: false, instagram: "https://www.instagram.com/izc_congress/", instructor: "both" },
     { startDate: "2027-02-11", endDate: "2027-02-15", name: "Warsaw Zouk Festival", location: "Warsaw, Poland", isLocation: false, link: "https://zoukfestival.pl/", instructor: "both" },
     { startDate: "2027-02-19", endDate: "2027-02-21", name: "Roma Brazil Vibes", location: "Rome, Italy", isLocation: false, instagram: "https://www.instagram.com/romabrazilvibes/", instructor: "both" },
     { startDate: "2027-03-05", endDate: "2027-03-07", name: "Lambada Mastery", location: "Hanoi, Vietnam", isLocation: false, instructor: "matheus" },
