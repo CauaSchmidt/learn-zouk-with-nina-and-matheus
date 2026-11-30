@@ -9,6 +9,7 @@
   Eventos (agenda):
     - startDate / endDate no formato "AAAA-MM-DD"
     - instructor: "both" (os dois), "nina" ou "matheus"
+    - name: o nome do evento; se precisar traduzir, { en: "...", pt: "...", es: "..." }
     - location: "Cidade, País" (ex.: "Denver, USA")
     - isLocation: true  = workshop numa cidade (mostra botão de aula particular pelo WhatsApp)
                   false = festival/congresso (entra também na faixa de palcos)
@@ -68,7 +69,51 @@ window.SITE = {
     "Paris, France": [48.86, 2.35],
     "Lyon, France": [45.76, 4.84],
     "Amsterdam, Netherlands": [52.37, 4.9],
-    "Portugal": [38.72, -9.14]
+    "Portugal": [38.72, -9.14],
+    "Rome, Italy": [41.9, 12.5],
+    "Vietnam": [16.05, 108.2],
+    "Taiwan": [23.7, 120.96],
+    "Washington DC, USA": [38.91, -77.04],
+    "Bali, Indonesia": [-8.4, 115.19],
+    "Brisbane, Australia": [-27.47, 153.03],
+    "Croatia": [45.1, 15.2]
+  },
+
+  // Fins de semana SEM evento (a chave é a sexta-feira, "AAAA-MM-DD"):
+  //   { closed: true }  = não vão trabalhar; aparece "Indisponível", sem botão de convite
+  //   { region: "eu" }  = vão estar nessa região e aceitam convites ("eu" Europa, "us" EUA, "br" Brasil)
+  // Em fim de semana COM evento só do Matheus:
+  //   { nina: "br" }    = mostra "A Nina está disponível no Brasil", com convite para o WhatsApp dela
+  // Fim de semana que não estiver aqui nem tiver evento aparece como "livre".
+  weekends: {
+    "2027-01-01": { closed: true },
+    "2027-01-08": { closed: true },
+    "2027-01-22": { closed: true },
+    "2027-01-29": { closed: true },
+    "2027-02-05": { closed: true },
+    "2027-02-26": { region: "eu" },
+    "2027-03-05": { nina: "br" },
+    "2027-03-12": { nina: "br" },
+    "2027-03-19": { nina: "br" },
+    "2027-03-26": { nina: "br" },
+    "2027-04-09": { region: "us" },
+    "2027-04-16": { region: "us" },
+    "2027-05-14": { nina: "br" },
+    "2027-05-28": { region: "us" },
+    "2027-06-04": { region: "us" },
+    "2027-06-11": { region: "us" },
+    "2027-06-18": { region: "us" },
+    "2027-06-25": { region: "br" },
+    "2027-07-02": { region: "br" },
+    "2027-07-09": { region: "br" },
+    "2027-07-16": { region: "br" },
+    "2027-07-30": { region: "us" },
+    "2027-08-06": { region: "us" },
+    "2027-08-13": { region: "us" },
+    "2027-08-20": { closed: true },
+    "2027-08-27": { closed: true },
+    "2027-09-17": { region: "eu" },
+    "2027-09-24": { region: "eu" }
   },
 
   // Cursos à venda no Lab (lab.dance)
@@ -108,7 +153,20 @@ window.SITE = {
     { startDate: "2026-12-03", endDate: "2026-12-07", name: "Elevation Zouk Festival", location: "Denver, USA", isLocation: false, link: "https://www.elevationdenverzouk.com/", instructor: "both" },
     { startDate: "2026-12-17", endDate: "2026-12-22", name: "One Zouk Brazilian Congress", location: "São Paulo, Brazil", isLocation: false, instructor: "both" },
 
-    // ---- Adicione aqui as datas de 2027 ----
+    // ---- 2027 ----
+    { startDate: "2027-01-15", endDate: "2027-01-17", name: "International Zouk Congress (IZC)", location: "São Paulo, Brazil", isLocation: false, instructor: "both" },
+    { startDate: "2027-02-12", endDate: "2027-02-14", name: "Warsaw Zouk Festival", location: "Warsaw, Poland", isLocation: false, instructor: "both" },
+    { startDate: "2027-02-19", endDate: "2027-02-21", name: "Roma Brazil Vibes", location: "Rome, Italy", isLocation: false, instructor: "both" },
+    { startDate: "2027-03-05", endDate: "2027-03-07", name: "Lambada Mastery", location: "Vietnam", isLocation: false, instructor: "matheus" },
+    { startDate: "2027-03-12", endDate: "2027-03-28", name: { en: "Matheus in Taiwan", pt: "Matheus em Taiwan", es: "Matheus en Taiwán" }, location: "Taiwan", isLocation: true, instructor: "matheus" },
+    { startDate: "2027-04-02", endDate: "2027-04-04", name: "Zouk Heat", location: "Washington DC, USA", isLocation: false, link: "https://www.tickettailor.com/events/zoukheat", instructor: "both" },
+    { startDate: "2027-04-23", endDate: "2027-04-25", name: "Miami Zouk Festival", location: "Miami, USA", isLocation: false, instructor: "both" },
+    { startDate: "2027-04-30", endDate: "2027-05-02", name: "Taiwan Zouk Festival", location: "Taipei, Taiwan", isLocation: false, link: "https://taiwanzoukfestival.com", instructor: "both" },
+    { startDate: "2027-05-14", endDate: "2027-05-16", name: { en: "Matheus in Bali", pt: "Matheus em Bali", es: "Matheus en Bali" }, location: "Bali, Indonesia", isLocation: true, instructor: "matheus" },
+    { startDate: "2027-05-21", endDate: "2027-05-23", name: "Zouk Central", location: "Auckland, New Zealand", isLocation: false, instructor: "both" },
+    { startDate: "2027-07-23", endDate: "2027-07-25", name: "Casa do Zouk", location: "Brisbane, Australia", isLocation: false, instructor: "both" },
+    { startDate: "2027-09-03", endDate: "2027-09-05", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instructor: "both" },
+    { startDate: "2027-09-10", endDate: "2027-09-12", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instructor: "both" },
 
     // ---- Já passaram (ficam como histórico e na faixa de palcos) ----
     { startDate: "2025-01-08", endDate: "2025-01-12", name: "Rio Zouk Congress", location: "Rio de Janeiro, Brazil", isLocation: false, link: "https://lnk.bio/riozoukcongress", instructor: "both" },

@@ -47,6 +47,8 @@
     if (vars) Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); });
     return s;
   }
+  // Nome do evento: texto simples ou { en, pt, es }
+  function evName(e) { return loc(e.name); }
   function loc(v) {
     if (v == null) return "";
     if (typeof v === "string") return v;
@@ -98,7 +100,7 @@
   }
   // Aula particular num evento: só a Nina vai para o WhatsApp dela; só o Matheus, com "Oi Matheus"
   function privateWa(e, date) {
-    var where = e.name + (e.location ? " (" + e.location + ")" : "");
+    var where = evName(e) + (e.location ? " (" + e.location + ")" : "");
     var key = e.instructor === "nina" ? "wa.privateAtNina" : e.instructor === "matheus" ? "wa.privateAtMatheus" : "wa.privateAt";
     return waLink(t(key, { event: where, date: date }), e.instructor);
   }
@@ -196,11 +198,11 @@
   var seen = {};
   var stages = S.events.filter(function (e) { return !e.isLocation; })
     .concat(S.extraStages || [])
-    .filter(function (e) { if (seen[e.name]) return false; seen[e.name] = true; return true; });
+    .filter(function (e) { var k = evName(e); if (seen[k]) return false; seen[k] = true; return true; });
   var ticker = $("#ticker");
   ticker.innerHTML =
-    stages.map(function (e) { return "<li>" + esc(e.name) + "</li>"; }).join("") +
-    stages.map(function (e) { return '<li aria-hidden="true">' + esc(e.name) + "</li>"; }).join("");
+    stages.map(function (e) { return "<li>" + esc(evName(e)) + "</li>"; }).join("") +
+    stages.map(function (e) { return '<li aria-hidden="true">' + esc(evName(e)) + "</li>"; }).join("");
   ticker.style.setProperty("--ticker-duration", Math.max(40, stages.length * 4.5) + "s");
 
   /* ================= Formas de aprender ================= */
@@ -404,20 +406,22 @@
       .forEach(function (e) {
         if (!project(e.location)) return;
         if (!pastByPlace[e.location]) { pastByPlace[e.location] = []; pastOrder.push(e.location); }
-        if (pastByPlace[e.location].indexOf(e.name) === -1) pastByPlace[e.location].push(e.name);
+        if (pastByPlace[e.location].indexOf(evName(e)) === -1) pastByPlace[e.location].push(evName(e));
       });
     var upPlaces = upcoming.map(function (e) { return e.location; });
     var liveEv = upcoming[0] && isLive(upcoming[0]) ? upcoming[0] : null;
 
     mapPins = {};
     var html = "";
-    var n = Math.max(1, upcoming.length);
+    var ROUTE_MAX = 6, LABEL_MAX = 4;
+    var routeEvents = upcoming.slice(0, ROUTE_MAX);
+    var n = Math.max(1, routeEvents.length);
 
-    // Rota: de casa até cada próximo evento, em ordem
-    if (homePt && upcoming.length) {
+    // Rota: de casa até os próximos eventos, em ordem (os mais distantes ficam só com o pino)
+    if (homePt && routeEvents.length) {
       var d = "M" + homePt.x.toFixed(1) + " " + homePt.y.toFixed(1);
       var prev = homePt;
-      upcoming.forEach(function (e) { var p = project(e.location); d += arc(prev, p); prev = p; });
+      routeEvents.forEach(function (e) { var p = project(e.location); if (p.x !== prev.x || p.y !== prev.y) d += arc(prev, p); prev = p; });
       html += '<path class="route-line" pathLength="1" d="' + d + '"/>';
       if (!reduceMotion.matches) {
         html += '<circle class="route-traveller" r="3.5" opacity="0"><animateMotion dur="' + (3.2 * n) + 's" repeatCount="indefinite" begin="indefinite" path="' + d + '"/></circle>';
@@ -442,14 +446,18 @@
     });
     if (homePt) html += pin("home", homePt, { cls: "pin-home", label: home, text: home.split(",")[0], left: true, delay: 0.1 });
     var liveHtml = "";
+    var pinned = {};
     upcoming.forEach(function (e, i) {
+      if (pinned[e.location]) return; // vários eventos na mesma cidade: um pino, o mais próximo
+      pinned[e.location] = true;
       var key = "next:" + i;
       var city = e.location.split(",")[0];
       var isNow = e === liveEv;
+      var near = i < ROUTE_MAX;
       var h = pin(key, project(e.location), {
         cls: isNow ? "pin-live" : "pin-next", label: e.location,
-        text: isNow ? t("map.live") + " · " + city : city,
-        delay: 0.4 + (i + 1) / n * 2.2, ring: true
+        text: isNow ? t("map.live") + " · " + city : (i < LABEL_MAX ? city : null),
+        delay: near ? 0.4 + (i + 1) / n * 2.2 : 2.7 + (i - ROUTE_MAX) * 0.06, ring: near || isNow
       });
       mapPins[key].event = e;
       mapPins[key].live = isNow;
@@ -489,7 +497,7 @@
       if (e.instagram) links += '<a href="' + esc(e.instagram) + '" target="_blank" rel="noopener">' + esc(t("cal.instagram")) + "</a>";
       var kicker = p.live ? '<p class="card-kicker card-kicker--live"><i class="live-dot" aria-hidden="true"></i>' + esc(t("map.live")) + "</p>" : '<p class="card-kicker">' + esc(t("map.next")) + "</p>";
       return close + kicker +
-        "<h4>" + esc(e.name) + "</h4>" +
+        "<h4>" + esc(evName(e)) + "</h4>" +
         "<p>" + esc(e.location) + " · " + esc(rangeYear(e)) + "</p>" +
         '<div class="wk-actions"><a class="wk-private" href="' + esc(privateWa(e, rangeYear(e))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a></div>" +
         (links ? '<div class="wk-links">' + links + "</div>" : "");
@@ -509,7 +517,7 @@
     openPin = key;
     $$(".pin", mapSvg).forEach(function (g) { g.classList.toggle("is-active", g.getAttribute("data-key") === key); });
     mapCard.innerHTML = cardHtml(key);
-    mapCard.setAttribute("aria-label", p.event ? p.event.name : p.label);
+    mapCard.setAttribute("aria-label", p.event ? evName(p.event) : p.label);
     mapCard.hidden = false;
     mapCard.classList.remove("below");
     if (getComputedStyle(mapCard).position !== "absolute") return;
@@ -576,6 +584,7 @@
   }
 
   /* ================= Calendário ================= */
+  function isoDay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function parse(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2] || 1); }
   var today = new Date();
   var forcedDay = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);
@@ -641,8 +650,8 @@
       var parts = e.location.split(",");
       return {
         "@type": "DanceEvent",
-        name: e.name,
-        description: e.name + " with Nina & Matheus (Brazilian Zouk and Lambada workshops)",
+        name: typeof e.name === "string" ? e.name : e.name.en,
+        description: (typeof e.name === "string" ? e.name : e.name.en) + " with " + (e.instructor === "nina" ? "Nina Darbello" : e.instructor === "matheus" ? "Matheus Franco" : "Nina & Matheus") + " (Brazilian Zouk and Lambada)",
         startDate: e.startDate,
         endDate: e.endDate,
         eventStatus: "https://schema.org/EventScheduled",
@@ -651,7 +660,7 @@
           "@type": "Place", name: e.location,
           address: { "@type": "PostalAddress", addressLocality: parts[0].trim(), addressCountry: (parts[1] || parts[0]).trim() }
         },
-        performer: { "@type": "PerformingGroup", name: "Nina & Matheus", url: "https://learnzouk.com/" },
+        performer: e.instructor === "nina" ? { "@type": "Person", name: "Nina Darbello" } : e.instructor === "matheus" ? { "@type": "Person", name: "Matheus Franco" } : { "@type": "PerformingGroup", name: "Nina & Matheus", url: "https://learnzouk.com/" },
         image: "https://learnzouk.com/img/og-duo.jpg",
         url: e.link || "https://learnzouk.com/#calendar"
       };
@@ -678,7 +687,7 @@
     var privateLink = past ? "" :
       '<a class="wk-private" href="' + esc(privateWa(e, range + (lang === "en" ? ", " : " ") + parse(e.endDate).getFullYear())) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>";
     return '<div class="wk-event">' +
-      '<p class="wk-name">' + esc(e.name) + "</p>" +
+      '<p class="wk-name">' + esc(evName(e)) + "</p>" +
       (e.location ? '<p class="wk-place">' + esc(e.location) + "</p>" : "") +
       '<p class="wk-meta"><span class="wk-who">' + esc(t("who." + e.instructor)) + "</span>" +
       '<span class="wk-range">' + range + "</span></p>" +
@@ -692,11 +701,22 @@
       var booked = m.weekends.filter(function (w) { return w.events.length; }).length;
       var rows = m.weekends.map(function (w) {
         var date = '<p class="wk-date">' + rangeLabel(w.fri, w.sun) + "</p>";
+        var info = (S.weekends && S.weekends[isoDay(w.fri)]) || {};
+        var dateText = rangeLabel(w.fri, w.sun) + " " + w.sun.getFullYear();
         if (w.events.length) {
-          return '<li class="wk is-booked' + (w.past ? " is-past" : "") + '">' + date + '<div class="wk-body">' + w.events.map(eventHtml).join("") + "</div></li>";
+          var nina = info.nina && !w.past
+            ? '<div class="wk-nina"><p>' + esc(t("cal.ninaIn", { where: t("region.in." + info.nina) })) + "</p>" +
+              '<a class="wk-invite" href="' + esc(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText }), "nina")) + '" target="_blank" rel="noopener">' + esc(t("cal.inviteNina")) + "</a></div>"
+            : "";
+          return '<li class="wk is-booked' + (w.past ? " is-past" : "") + '">' + date + '<div class="wk-body">' + w.events.map(eventHtml).join("") + nina + "</div></li>";
         }
         if (w.past) return '<li class="wk is-past">' + date + '<div class="wk-body"><p class="wk-open">—</p></div></li>';
-        var dateText = rangeLabel(w.fri, w.sun) + " " + w.sun.getFullYear();
+        if (info.closed) return '<li class="wk is-closed">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.closed")) + "</p></div></li>";
+        if (info.region) {
+          var where = t("region.in." + info.region);
+          return '<li class="wk is-open is-region">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.openIn", { where: where })) + "</p>" +
+            '<a class="wk-invite" href="' + esc(waLink(t("wa.weekendIn", { where: where, date: dateText }))) + '" target="_blank" rel="noopener">' + esc(t("cal.invite")) + "</a></div></li>";
+        }
         return '<li class="wk is-open">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.open")) + "</p>" +
           '<a class="wk-invite" href="' + esc(waLink(t("wa.weekend", { date: dateText }))) + '" target="_blank" rel="noopener">' + esc(t("cal.invite")) + "</a></div></li>";
       }).join("");
@@ -728,11 +748,11 @@
       nextStopEl.innerHTML =
         '<div class="next-main">' +
           '<p class="next-label">' + (live ? '<i class="live-dot" aria-hidden="true"></i>' : "") + esc(started ? t("map.live") : live ? t("cal.thisWeek") : t("cal.nextStop")) + "</p>" +
-          '<h3 class="next-name">' + esc(next.name) + "</h3>" +
+          '<h3 class="next-name">' + esc(evName(next)) + "</h3>" +
           '<p class="next-meta">' + (next.location ? '<span class="next-place">' + esc(next.location) + "</span>" : "") +
             '<span class="next-dates">' + esc(dates) + "</span>" +
             '<span class="next-when">' + esc(whenLabel(next)) + "</span></p>" +
-          (then ? '<p class="next-then"><span>' + esc(t("cal.then")) + "</span> <strong>" + esc(then.name) + "</strong>" +
+          (then ? '<p class="next-then"><span>' + esc(t("cal.then")) + "</span> <strong>" + esc(evName(then)) + "</strong>" +
             (then.location ? " · " + esc(then.location) : "") + " · " + esc(rangeLabel(parse(then.startDate), parse(then.endDate))) + "</p>" : "") +
         "</div>" +
         '<div class="next-actions">' +

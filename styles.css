@@ -952,3 +952,11 @@ h2 { font-size: clamp(36px, 5vw, 68px); font-stretch: 112%; line-height: 1.02; }
 .mentor-audition { margin: -6px 0 22px; font-size: 16px; }
 .mentor-audition strong { font-family: var(--font-display); font-weight: 650; }
 .mentor-ask { display: inline-block; margin: 14px 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 14.5px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Agenda 2027: fechado, livre numa região, Nina disponível */
+.wk.is-closed { opacity: .5; }
+.wk.is-region { border-top-color: transparent; border-radius: 18px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.wk.is-region + .wk { border-top-color: transparent; }
+.wk.is-region .wk-open { font-style: normal; font-weight: 600; color: var(--fg); }
+.wk-nina { margin-top: 12px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, currentColor 30%, transparent); font-size: 14.5px; }
+.wk-nina p { font-style: italic; opacity: .85; }
