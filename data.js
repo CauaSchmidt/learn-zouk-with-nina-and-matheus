@@ -82,6 +82,7 @@ window.SITE = {
   // Fins de semana SEM evento (a chave é a sexta-feira, "AAAA-MM-DD"):
   //   { closed: true }  = não vão trabalhar; aparece "Indisponível", sem botão de convite
   //   { region: "eu" }  = vão estar nessa região e aceitam convites ("eu" Europa, "us" EUA, "br" Brasil)
+  //   weekdaysFrom: "AAAA-MM-DD" = também livres nessa região durante a semana, desse dia até a sexta
   // Em fim de semana COM evento só do Matheus:
   //   { nina: "br" }    = mostra "A Nina está disponível no Brasil", com convite para o WhatsApp dela
   // Fim de semana que não estiver aqui nem tiver evento aparece como "livre".
@@ -112,7 +113,7 @@ window.SITE = {
     "2027-08-13": { region: "us" },
     "2027-08-20": { closed: true },
     "2027-08-27": { closed: true },
-    "2027-09-17": { region: "eu" },
+    "2027-09-17": { region: "eu", weekdaysFrom: "2027-09-13" },
     "2027-09-24": { region: "eu" }
   },
 

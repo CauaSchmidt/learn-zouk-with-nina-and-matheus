@@ -714,7 +714,8 @@
         if (info.closed) return '<li class="wk is-closed">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.closed")) + "</p></div></li>";
         if (info.region) {
           var where = t("region.in." + info.region);
-          return '<li class="wk is-open is-region">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.openIn", { where: where })) + "</p>" +
+          var weekdays = info.weekdaysFrom ? '<p class="wk-weekdays">' + esc(t("cal.weekdays", { range: rangeLabel(parse(info.weekdaysFrom), w.fri) })) + "</p>" : "";
+          return '<li class="wk is-open is-region">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.openIn", { where: where })) + "</p>" + weekdays +
             '<a class="wk-invite" href="' + esc(waLink(t("wa.weekendIn", { where: where, date: dateText }))) + '" target="_blank" rel="noopener">' + esc(t("cal.invite")) + "</a></div></li>";
         }
         return '<li class="wk is-open">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.open")) + "</p>" +
