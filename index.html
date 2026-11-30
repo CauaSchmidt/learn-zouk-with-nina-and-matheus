@@ -30,7 +30,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/anybody-normal-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-normal-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-duo-800.webp" imagesrcset="/img/hero-duo-480.webp 480w, /img/hero-duo-800.webp 800w, /img/hero-duo-1280.webp 1280w" imagesizes="(max-width: 960px) 76vw, 420px" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css?v=20261130-2">
+  <link rel="stylesheet" href="/styles.css?v=20261130-5">
   <script>
     (function () {
       var d = document.documentElement, done = function () { d.classList.add("is-ready"); };
@@ -220,6 +220,13 @@
 
         <div class="next-stop" id="next-stop" hidden></div>
 
+        <ul class="cal-legend">
+          <li><i class="yg-key is-event" aria-hidden="true"></i><span data-i18n="cal.legend.event">Event</span></li>
+          <li><i class="yg-key is-region" aria-hidden="true"></i><span data-i18n="cal.legend.region">Free in that region</span></li>
+          <li><i class="yg-key is-free" aria-hidden="true"></i><span data-i18n="cal.legend.free">Free</span></li>
+          <li><i class="yg-key is-closed" aria-hidden="true"></i><span data-i18n="cal.legend.closed">Not available</span></li>
+        </ul>
+
         <div class="cal-controls">
           <div class="cal-index" id="cal-index" role="group" aria-label="Months"></div>
           <div class="cal-arrows">
@@ -229,29 +236,6 @@
         </div>
       </div>
       <div class="months" id="months" tabindex="0" role="region" aria-label="Tour calendar" data-i18n-attr="aria-label:cal.title"></div>
-
-      <div class="wrap">
-        <div class="tour-map" id="tour-map">
-          <div class="tour-map-info">
-            <h3 class="tour-map-title" data-i18n="map.title">Where we've danced</h3>
-            <p class="tour-map-count"><strong>20+</strong> <span data-i18n="map.countries">countries and counting</span></p>
-            <ul class="tour-map-legend">
-              <li class="lg-live-item" hidden><i class="lg lg-live"></i><span data-i18n="map.live">We're here</span></li>
-              <li><i class="lg lg-next"></i><span data-i18n="map.next">Next events</span></li>
-              <li><i class="lg lg-past"></i><span data-i18n="map.past">Stages we've taught on</span></li>
-              <li><i class="lg lg-home"></i><span data-i18n="map.home">Home: Campinas</span></li>
-            </ul>
-            <p class="tour-map-tip" data-i18n="map.tip">Tap a pin to see the events.</p>
-          </div>
-          <div class="tour-map-stage">
-            <div class="tour-map-canvas">
-              <div class="tour-map-dots" aria-hidden="true"></div>
-              <svg class="tour-map-svg" id="tour-map-svg" viewBox="0 0 1000 372" role="group" aria-label="Tour map" data-i18n-attr="aria-label:map.label"></svg>
-            </div>
-            <div class="tour-map-card" id="tour-map-card" role="dialog" hidden></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- COURSES & MENTORING -->
@@ -461,8 +445,8 @@
     </div>
   </footer>
 
-  <script src="/data.js?v=20261130-2"></script>
-  <script src="/i18n.js?v=20261130-2"></script>
-  <script src="/main.js?v=20261130-2"></script>
+  <script src="/data.js?v=20261130-5"></script>
+  <script src="/i18n.js?v=20261130-5"></script>
+  <script src="/main.js?v=20261130-5"></script>
 </body>
 </html>

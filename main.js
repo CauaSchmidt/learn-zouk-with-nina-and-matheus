@@ -370,220 +370,10 @@
     if (fl.on && !fl.raf) fl.raf = requestAnimationFrame(floatFrame);
   }, { passive: true });
 
-  /* ================= Mapa da turnê ================= */
-  var mapEl = $("#tour-map");
-  var mapSvg = $("#tour-map-svg");
-  var mapCard = $("#tour-map-card");
-  var liveLegend = $(".lg-live-item", mapEl);
-  var SVGNS = "http://www.w3.org/2000/svg";
-  var mapPins = {};
-  var openPin = null;
-
-  function project(place) {
-    var c = S.places && S.places[place];
-    if (!c) return null;
-    return { x: (c[1] + 180) / 360 * 1000, y: (78 - c[0]) / 134 * 372 };
-  }
-  function arc(a, b) {
-    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var bend = Math.min(160, len * 0.28);
-    return " Q" + (mx + dy / len * bend).toFixed(1) + " " + (my - dx / len * bend).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1);
-  }
+  /* ================= Calendário ================= */
   function rangeYear(e) {
     return rangeLabel(parse(e.startDate), parse(e.endDate)) + (lang === "en" ? ", " : " ") + parse(e.endDate).getFullYear();
   }
-
-  function renderMap() {
-    var home = S.home;
-    var homePt = project(home);
-    var upcoming = events.filter(function (e) { return parse(e.endDate) >= today && project(e.location); });
-    var pastByPlace = {};
-    var pastOrder = [];
-    events.filter(function (e) { return !e.isLocation && parse(e.endDate) < today; })
-      .concat(S.extraStages || [])
-      .forEach(function (e) {
-        if (!project(e.location)) return;
-        if (!pastByPlace[e.location]) { pastByPlace[e.location] = []; pastOrder.push(e.location); }
-        if (pastByPlace[e.location].indexOf(evName(e)) === -1) pastByPlace[e.location].push(evName(e));
-      });
-    var upPlaces = upcoming.map(function (e) { return e.location; });
-    var liveEv = upcoming[0] && isLive(upcoming[0]) ? upcoming[0] : null;
-
-    mapPins = {};
-    var html = "";
-    var ROUTE_MAX = 6, LABEL_MAX = 4;
-    var routeEvents = upcoming.slice(0, ROUTE_MAX);
-    var n = Math.max(1, routeEvents.length);
-
-    // Rota: de casa até os próximos eventos, em ordem (os mais distantes ficam só com o pino)
-    if (homePt && routeEvents.length) {
-      var d = "M" + homePt.x.toFixed(1) + " " + homePt.y.toFixed(1);
-      var prev = homePt;
-      routeEvents.forEach(function (e) { var p = project(e.location); if (p.x !== prev.x || p.y !== prev.y) d += arc(prev, p); prev = p; });
-      html += '<path class="route-line" pathLength="1" d="' + d + '"/>';
-      if (!reduceMotion.matches) {
-        html += '<circle class="route-traveller" r="3.5" opacity="0"><animateMotion dur="' + (3.2 * n) + 's" repeatCount="indefinite" begin="indefinite" path="' + d + '"/></circle>';
-      }
-    }
-
-    // o: { cls, label (nome completo), text (rótulo no mapa), left, delay, ring }
-    function pin(key, pt, o) {
-      var live = o.cls === "pin-live";
-      mapPins[key] = { label: o.label };
-      return '<g class="pin' + (live ? " pin--live" : "") + '" tabindex="0" role="button" data-key="' + esc(key) + '" aria-label="' + esc(live ? o.text : o.label) + '" style="--x:' + pt.x.toFixed(1) + "px;--y:" + pt.y.toFixed(1) + "px;--d:" + o.delay.toFixed(2) + 's">' +
-        '<circle class="pin-hit" r="13"/>' +
-        (o.ring ? '<circle class="pin-ring' + (live ? " pin-ring--live" : "") + '" r="7"/>' : "") +
-        '<circle class="pin-dot ' + o.cls + '" r="' + (o.cls === "pin-past" ? 4.5 : live ? 7 : 6) + '"/>' +
-        (o.text ? '<text class="pin-label' + (o.left ? " pin-label--left" : "") + (live ? " pin-label--live" : "") + '" x="' + (o.left ? -12 : 13) + '" y="4.5">' + esc(o.text) + "</text>" : "") +
-        "</g>";
-    }
-
-    pastOrder.forEach(function (place, i) {
-      if (place === home || upPlaces.indexOf(place) !== -1) return;
-      html += pin("past:" + place, project(place), { cls: "pin-past", label: place, delay: 0.2 + i * 0.05 });
-    });
-    if (homePt) html += pin("home", homePt, { cls: "pin-home", label: home, text: home.split(",")[0], left: true, delay: 0.1 });
-    var liveHtml = "";
-    var pinned = {};
-    upcoming.forEach(function (e, i) {
-      if (pinned[e.location]) return; // vários eventos na mesma cidade: um pino, o mais próximo
-      pinned[e.location] = true;
-      var key = "next:" + i;
-      var city = e.location.split(",")[0];
-      var isNow = e === liveEv;
-      var near = i < ROUTE_MAX;
-      var h = pin(key, project(e.location), {
-        cls: isNow ? "pin-live" : "pin-next", label: e.location,
-        text: isNow ? t("map.live") + " · " + city : (i < LABEL_MAX ? city : null),
-        delay: near ? 0.4 + (i + 1) / n * 2.2 : 2.7 + (i - ROUTE_MAX) * 0.06, ring: near || isNow
-      });
-      mapPins[key].event = e;
-      mapPins[key].live = isNow;
-      if (isNow) liveHtml = h; else html += h;
-    });
-    html += liveHtml; // "Estamos aqui" fica por cima de tudo
-    Object.keys(mapPins).forEach(function (k) {
-      if (k.indexOf("past:") === 0) mapPins[k].names = pastByPlace[k.slice(5)];
-    });
-    if (mapPins.home) mapPins.home.names = pastByPlace[home] || [];
-    if (liveLegend) liveLegend.hidden = !liveEv;
-
-    mapSvg.innerHTML = html;
-    scaleMap();
-    if (mapEl.classList.contains("is-drawn")) startTraveller();
-    if (openPin && mapPins[openPin]) showCard(openPin); else closeCard();
-  }
-
-  function scaleMap() {
-    var w = mapSvg.getBoundingClientRect().width;
-    if (w) mapSvg.style.setProperty("--k", (1000 / w).toFixed(3));
-  }
-  function startTraveller() {
-    var anim = $("animateMotion", mapSvg);
-    if (!anim || typeof anim.beginElement !== "function") return;
-    var dot = anim.parentNode;
-    setTimeout(function () { dot.setAttribute("opacity", "1"); anim.beginElement(); }, 2400);
-  }
-
-  function cardHtml(key) {
-    var p = mapPins[key];
-    var close = '<button class="tour-map-close" type="button" aria-label="' + esc(t("map.close")) + '">×</button>';
-    if (p.event) {
-      var e = p.event;
-      var links = "";
-      if (e.link) links += '<a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("cal.site")) + "</a>";
-      if (e.instagram) links += '<a href="' + esc(e.instagram) + '" target="_blank" rel="noopener">' + esc(t("cal.instagram")) + "</a>";
-      var kicker = p.live ? '<p class="card-kicker card-kicker--live"><i class="live-dot" aria-hidden="true"></i>' + esc(t("map.live")) + "</p>" : '<p class="card-kicker">' + esc(t("map.next")) + "</p>";
-      return close + kicker +
-        "<h4>" + esc(evName(e)) + "</h4>" +
-        "<p>" + esc(e.location) + " · " + esc(rangeYear(e)) + "</p>" +
-        '<div class="wk-actions"><a class="wk-private" href="' + esc(privateWa(e, rangeYear(e))) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a></div>" +
-        (links ? '<div class="wk-links">' + links + "</div>" : "");
-    }
-    var list = (p.names || []).map(function (nm) { return "<li>" + esc(nm) + "</li>"; }).join("");
-    if (key === "home") {
-      return close + '<p class="card-kicker">' + esc(t("map.home")) + "</p>" +
-        "<h4>" + esc(p.label) + "</h4><p>" + esc(t("map.homeCard")) + "</p>" + (list ? "<ul>" + list + "</ul>" : "");
-    }
-    return close + '<p class="card-kicker">' + esc(t("map.pastCard")) + "</p>" +
-      "<h4>" + esc(p.label) + "</h4>" + (list ? "<ul>" + list + "</ul>" : "");
-  }
-
-  function showCard(key) {
-    var p = mapPins[key];
-    if (!p) return;
-    openPin = key;
-    $$(".pin", mapSvg).forEach(function (g) { g.classList.toggle("is-active", g.getAttribute("data-key") === key); });
-    mapCard.innerHTML = cardHtml(key);
-    mapCard.setAttribute("aria-label", p.event ? evName(p.event) : p.label);
-    mapCard.hidden = false;
-    mapCard.classList.remove("below");
-    if (getComputedStyle(mapCard).position !== "absolute") return;
-    var g = $('.pin[data-key="' + key.replace(/"/g, '\\"') + '"]', mapSvg);
-    var mr = mapEl.getBoundingClientRect();
-    var pr = g.querySelector(".pin-dot").getBoundingClientRect();
-    var px = pr.left + pr.width / 2 - mr.left;
-    var py = pr.top + pr.height / 2 - mr.top;
-    var cw = mapCard.offsetWidth;
-    var ch = mapCard.offsetHeight;
-    // O cartão pode sair do mapa para o lado do texto; abre para cima, ou para baixo se não couber na tela
-    var left = Math.max(cw / 2 + 4, Math.min(mr.width - cw / 2 - 4, px));
-    mapCard.style.left = left + "px";
-    mapCard.style.top = py + "px";
-    if (pr.top - ch - 26 < 84) mapCard.classList.add("below");
-  }
-  function closeCard() {
-    openPin = null;
-    mapCard.hidden = true;
-    $$(".pin.is-active", mapSvg).forEach(function (g) { g.classList.remove("is-active"); });
-  }
-  mapSvg.addEventListener("click", function (e) {
-    var g = e.target.closest(".pin");
-    if (!g) return;
-    var key = g.getAttribute("data-key");
-    if (openPin === key) closeCard(); else showCard(key);
-  });
-  mapSvg.addEventListener("keydown", function (e) {
-    var g = e.target.closest(".pin");
-    if (!g || (e.key !== "Enter" && e.key !== " ")) return;
-    e.preventDefault();
-    showCard(g.getAttribute("data-key"));
-    var btn = $(".tour-map-close", mapCard);
-    if (btn) btn.focus();
-  });
-  mapCard.addEventListener("click", function (e) {
-    if (!e.target.closest(".tour-map-close")) return;
-    var key = openPin;
-    closeCard();
-    var g = key && $('.pin[data-key="' + key.replace(/"/g, '\\"') + '"]', mapSvg);
-    if (g && e.detail === 0) g.focus();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && openPin) closeCard();
-  });
-  document.addEventListener("click", function (e) {
-    if (openPin && !e.target.closest(".pin") && !e.target.closest("#tour-map-card")) closeCard();
-  });
-  window.addEventListener("resize", debounce(function () {
-    scaleMap();
-    if (openPin) showCard(openPin);
-  }, 150));
-
-  if ("IntersectionObserver" in window && !reduceMotion.matches) {
-    var mapObserver = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      mapEl.classList.add("is-drawn");
-      startTraveller();
-      mapObserver.disconnect();
-    }, { threshold: 0.35 });
-    mapObserver.observe(mapEl);
-  } else {
-    mapEl.classList.add("is-drawn");
-  }
-
-  /* ================= Calendário ================= */
   function isoDay(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function parse(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2] || 1); }
   var today = new Date();
@@ -674,66 +464,126 @@
   var monthsEl = $("#months");
   var indexEl = $("#cal-index");
   var nextStopEl = $("#next-stop");
+  var openKey = null;
 
-  function eventHtml(e) {
-    var range = rangeLabel(parse(e.startDate), parse(e.endDate));
-    var links = "";
-    if (e.link) links += '<a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(t("cal.site")) + "</a>";
-    if (e.instagram) links += '<a href="' + esc(e.instagram) + '" target="_blank" rel="noopener">' + esc(t("cal.instagram")) + "</a>";
-    var more = links
-      ? '<details class="wk-more"><summary>' + esc(t("cal.more")) + '</summary><div class="wk-more-links">' + links + "</div></details>"
-      : "";
-    var past = parse(e.endDate) < today;
-    var privateLink = past ? "" :
-      '<a class="wk-private" href="' + esc(privateWa(e, range + (lang === "en" ? ", " : " ") + parse(e.endDate).getFullYear())) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>";
-    return '<div class="wk-event">' +
-      '<p class="wk-name">' + esc(evName(e)) + "</p>" +
-      (e.location ? '<p class="wk-place">' + esc(e.location) + "</p>" : "") +
-      '<p class="wk-meta"><span class="wk-who">' + esc(t("who." + e.instructor)) + "</span>" +
-      '<span class="wk-range">' + range + "</span></p>" +
-      (privateLink || more ? '<div class="wk-actions">' + privateLink + more + "</div>" : "") +
-      "</div>";
+  function weekInfo(w) { return (S.weekends && S.weekends[isoDay(w.fri)]) || {}; }
+  function weekState(w) {
+    var info = weekInfo(w);
+    if (w.events.length) return "event";
+    if (info.closed) return "closed";
+    if (info.region) return "region";
+    return "free";
   }
+  // Primeiro fim de semana de um evento (para o botão "Ver no calendário")
+  function weekOf(e) {
+    for (var i = 0; i < months.length; i++) {
+      for (var j = 0; j < months[i].weekends.length; j++) {
+        if (months[i].weekends[j].events.indexOf(e) !== -1) return isoDay(months[i].weekends[j].fri);
+      }
+    }
+    return null;
+  }
+  function wkBtn(href, label, ghost) {
+    return '<a class="wk-btn' + (ghost ? " is-ghost" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  }
+
+  // O que aparece ao clicar no fim de semana
+  function detailInner(w) {
+    var info = weekInfo(w), st = weekState(w);
+    var dateText = rangeLabel(w.fri, w.sun) + " " + w.sun.getFullYear();
+    var out = "";
+    if (st === "event") {
+      out = w.events.map(function (e) {
+        var acts = "";
+        if (!w.past) acts += wkBtn(privateWa(e, rangeYear(e)), t("cal.bookPrivate"));
+        if (e.link) acts += wkBtn(e.link, t("cal.site"), true);
+        if (e.instagram) acts += wkBtn(e.instagram, t("cal.instagram"), true);
+        return '<div class="wk-d-event">' +
+          (w.events.length > 1 ? '<p class="wk-d-name">' + esc(evName(e)) + "</p>" : "") +
+          '<p class="wk-d-dates">' + esc(t("cal.eventDates", { dates: rangeYear(e) })) + "</p>" +
+          (acts ? '<div class="wk-acts">' + acts + "</div>" : "") +
+          "</div>";
+      }).join("");
+      if (info.nina && !w.past) {
+        out += '<div class="wk-acts">' + wkBtn(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText }), "nina"), t("cal.inviteNina"), true) + "</div>";
+      }
+    } else if (st === "region") {
+      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekendIn", { where: t("region.in." + info.region), date: dateText })), t("cta.invite")) + "</div>";
+    } else {
+      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekend", { date: dateText })), t("cta.invite")) + "</div>";
+    }
+    return '<div class="wk-detail-body">' + out + "</div>";
+  }
+
+  function wkHtml(w) {
+    var key = isoDay(w.fri), info = weekInfo(w), st = weekState(w);
+    var clickable = st !== "closed" && !(w.past && st !== "event");
+    var main = "";
+    if (st === "event") {
+      main = w.events.map(function (e) {
+        return '<span class="wk-title">' + esc(evName(e)) + "</span>" +
+          '<span class="wk-sub">' + (e.location ? esc(e.location) + " · " : "") + esc(t("who." + e.instructor)) + "</span>";
+      }).join('<span class="wk-sep"></span>');
+      if (info.nina && !w.past) main += '<span class="wk-nina-note">' + esc(t("cal.ninaIn", { where: t("region.in." + info.nina) })) + "</span>";
+    } else if (st === "region") {
+      main = '<span class="wk-title">' + esc(t("cal.openIn", { where: t("region.in." + info.region) })) + "</span>" +
+        (info.weekdaysFrom ? '<span class="wk-sub">' + esc(t("cal.weekdays", { range: rangeLabel(parse(info.weekdaysFrom), w.fri) })) + "</span>" : "");
+    } else if (st === "free") {
+      main = '<span class="wk-title">' + esc(w.past ? "—" : t("cal.open")) + "</span>";
+    } else {
+      main = '<span class="wk-title">' + esc(t("cal.closed")) + "</span>";
+    }
+    var live = !w.past && w.events.some(function (e) { return isLive(e); });
+    var head = '<span class="wk-date">' + rangeLabel(w.fri, w.sun) + "</span>" +
+      '<span class="wk-main">' +
+        (live ? '<span class="wk-live"><i class="live-dot" aria-hidden="true"></i>' + esc(t("map.live")) + "</span>" : "") +
+        main +
+      "</span>" +
+      (clickable ? '<span class="wk-hint">' + esc(t("cal.moreInfo")) + '<i aria-hidden="true"></i></span>' : "");
+    var open = key === openKey;
+    return '<li class="wk is-' + st + (w.past ? " is-past" : "") + (open ? " is-expanded" : "") + '" data-key="' + key + '">' +
+      (clickable
+        ? '<button type="button" class="wk-row" aria-expanded="' + open + '" aria-controls="wkd-' + key + '">' + head + "</button>" +
+          '<div class="wk-detail" id="wkd-' + key + '"' + (open ? "" : " inert") + '><div class="wk-detail-inner">' + detailInner(w) + "</div></div>"
+        : '<div class="wk-row">' + head + "</div>") +
+      "</li>";
+  }
+
+  function setOpen(key) {
+    openKey = key;
+    $$(".wk", monthsEl).forEach(function (li) {
+      var on = li.getAttribute("data-key") === key;
+      li.classList.toggle("is-expanded", on);
+      var btn = $("button.wk-row", li);
+      if (btn) btn.setAttribute("aria-expanded", String(on));
+      var det = $(".wk-detail", li);
+      if (det) det.inert = !on;
+    });
+  }
+  monthsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("button.wk-row");
+    if (!btn) return;
+    var key = btn.parentNode.getAttribute("data-key");
+    setOpen(openKey === key ? null : key);
+  });
 
   function renderCalendar() {
     var scrollLeft = monthsEl.scrollLeft;
-    monthsEl.innerHTML = months.map(function (m) {
-      var booked = m.weekends.filter(function (w) { return w.events.length; }).length;
-      var rows = m.weekends.map(function (w) {
-        var date = '<p class="wk-date">' + rangeLabel(w.fri, w.sun) + "</p>";
-        var info = (S.weekends && S.weekends[isoDay(w.fri)]) || {};
-        var dateText = rangeLabel(w.fri, w.sun) + " " + w.sun.getFullYear();
-        if (w.events.length) {
-          var nina = info.nina && !w.past
-            ? '<div class="wk-nina"><p>' + esc(t("cal.ninaIn", { where: t("region.in." + info.nina) })) + "</p>" +
-              '<a class="wk-invite" href="' + esc(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText }), "nina")) + '" target="_blank" rel="noopener">' + esc(t("cal.inviteNina")) + "</a></div>"
-            : "";
-          return '<li class="wk is-booked' + (w.past ? " is-past" : "") + '">' + date + '<div class="wk-body">' + w.events.map(eventHtml).join("") + nina + "</div></li>";
-        }
-        if (w.past) return '<li class="wk is-past">' + date + '<div class="wk-body"><p class="wk-open">—</p></div></li>';
-        if (info.closed) return '<li class="wk is-closed">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.closed")) + "</p></div></li>";
-        if (info.region) {
-          var where = t("region.in." + info.region);
-          var weekdays = info.weekdaysFrom ? '<p class="wk-weekdays">' + esc(t("cal.weekdays", { range: rangeLabel(parse(info.weekdaysFrom), w.fri) })) + "</p>" : "";
-          return '<li class="wk is-open is-region">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.openIn", { where: where })) + "</p>" + weekdays +
-            '<a class="wk-invite" href="' + esc(waLink(t("wa.weekendIn", { where: where, date: dateText }))) + '" target="_blank" rel="noopener">' + esc(t("cal.invite")) + "</a></div></li>";
-        }
-        return '<li class="wk is-open">' + date + '<div class="wk-body"><p class="wk-open">' + esc(t("cal.open")) + "</p>" +
-          '<a class="wk-invite" href="' + esc(waLink(t("wa.weekend", { date: dateText }))) + '" target="_blank" rel="noopener">' + esc(t("cal.invite")) + "</a></div></li>";
-      }).join("");
-      return '<article class="month" data-key="' + m.key + '">' +
-        '<header class="month-head"><h3 class="month-name">' + monthLong(m.date) + '</h3><span class="month-year">' + m.date.getFullYear() + "</span></header>" +
-        '<p class="month-count">' + esc(booked ? t("cal.count", { n: booked, t: m.weekends.length }) : t("cal.countNone")) + "</p>" +
-        '<ol class="weekends">' + rows + "</ol>" +
+    monthsEl.innerHTML = months.map(function (mo) {
+      var booked = mo.weekends.filter(function (w) { return w.events.length; }).length;
+      return '<article class="month" data-key="' + mo.key + '">' +
+        '<header class="month-head"><h3 class="month-name">' + monthLong(mo.date) + '</h3><span class="month-year">' + mo.date.getFullYear() + "</span></header>" +
+        '<p class="month-count">' + esc(booked ? t("cal.count", { n: booked, t: mo.weekends.length }) : t("cal.countNone")) + "</p>" +
+        '<ol class="weekends">' + mo.weekends.map(wkHtml).join("") + "</ol>" +
         "</article>";
     }).join("");
 
-    indexEl.innerHTML = months.map(function (m, i) {
-      var y = m.date.getFullYear();
-      var showYear = i === 0 || m.date.getMonth() === 0;
-      var busy = m.weekends.some(function (w) { return w.events.length; });
-      return '<button type="button" class="cal-chip' + (busy ? " has-events" : "") + '" data-i="' + i + '" aria-label="' + esc(monthLong(m.date) + " " + y) + '">' +
-        esc(monthShort(m.date)) + (showYear ? "<small>" + String(y).slice(2) + "</small>" : "") + "</button>";
+    indexEl.innerHTML = months.map(function (mo, i) {
+      var y = mo.date.getFullYear();
+      var showYear = i === 0 || mo.date.getMonth() === 0;
+      var busy = mo.weekends.some(function (w) { return w.events.length; });
+      return '<button type="button" class="cal-chip' + (busy ? " has-events" : "") + '" data-i="' + i + '" aria-label="' + esc(monthLong(mo.date) + " " + y) + '">' +
+        esc(monthShort(mo.date)) + (showYear ? "<small>" + String(y).slice(2) + "</small>" : "") + "</button>";
     }).join("");
 
     var up = events.filter(function (e) { return parse(e.endDate) >= today; });
@@ -758,7 +608,7 @@
         "</div>" +
         '<div class="next-actions">' +
           '<a class="btn" href="' + esc(privateWa(next, dates)) + '" target="_blank" rel="noopener">' + esc(t("cal.bookPrivate")) + "</a>" +
-          '<button type="button" class="btn btn-ghost next-event" data-month="' + start.getFullYear() + "-" + (start.getMonth() + 1) + '">' + esc(t("cal.see")) + "</button>" +
+          '<button type="button" class="btn btn-ghost next-event" data-week="' + (weekOf(next) || "") + '">' + esc(t("cal.see")) + "</button>" +
         "</div>";
     } else {
       nextStopEl.hidden = true;
@@ -792,17 +642,21 @@
     var chip = e.target.closest(".cal-chip");
     if (chip) scrollToMonth(Number(chip.getAttribute("data-i")));
   });
-  $$(".cal-arrow").forEach(function (b) {
-    b.addEventListener("click", function () {
-      scrollToMonth(Math.max(0, Math.min(months.length - 1, activeIndex() + Number(b.getAttribute("data-dir")))));
+  $$(".cal-arrow").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      scrollToMonth(Math.max(0, Math.min(months.length - 1, activeIndex() + Number(btn.getAttribute("data-dir")))));
     });
   });
   nextStopEl.addEventListener("click", function (e) {
     var btn = e.target.closest(".next-event");
     if (!btn) return;
-    var key = btn.getAttribute("data-month");
-    var i = months.findIndex(function (m) { return m.key === key; });
-    if (i >= 0) scrollToMonth(i);
+    var key = btn.getAttribute("data-week");
+    if (!key) return;
+    var i = months.findIndex(function (mo) { return mo.weekends.some(function (w) { return isoDay(w.fri) === key; }); });
+    if (i < 0) return;
+    setOpen(key);
+    monthsEl.scrollIntoView({ block: "start", behavior: reduceMotion.matches ? "auto" : "smooth" });
+    scrollToMonth(i);
   });
   var calTicking = false;
   monthsEl.addEventListener("scroll", function () {
@@ -880,7 +734,6 @@
     toggleLabel.textContent = t(menu.classList.contains("is-open") ? "menu.close" : "menu.open");
     renderProducts();
     renderCalendar();
-    renderMap();
     renderPlaylist();
     updatePlayerText();
     fitAll();
@@ -905,8 +758,9 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { fitAll(); measureStory(); });
 
   // Calendário começa no mês atual (ou no primeiro mês da lista)
-  var startIndex = months.findIndex(function (m) {
-    return m.date.getFullYear() === today.getFullYear() && m.date.getMonth() === today.getMonth();
+  var startIndex = months.findIndex(function (mo) {
+    return mo.date.getFullYear() === today.getFullYear() && mo.date.getMonth() === today.getMonth();
   });
   if (startIndex > 0) requestAnimationFrame(function () { monthsEl.scrollLeft = cards()[startIndex].offsetLeft - (parseFloat(getComputedStyle(monthsEl).scrollPaddingLeft) || 0); updateActiveChip(); });
+
 })();

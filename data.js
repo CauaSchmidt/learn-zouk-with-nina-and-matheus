@@ -11,6 +11,7 @@
     - instructor: "both" (os dois), "nina" ou "matheus"
     - name: o nome do evento; se precisar traduzir, { en: "...", pt: "...", es: "..." }
     - location: "Cidade, País" (ex.: "Denver, USA")
+    - short: nome curto da cidade para o celular, se ela for longa (opcional, ex.: "DC")
     - isLocation: true  = workshop numa cidade (mostra botão de aula particular pelo WhatsApp)
                   false = festival/congresso (entra também na faixa de palcos)
     - link: site do evento (opcional)
@@ -41,43 +42,6 @@ window.SITE = {
 
   // Período mostrado no calendário (mês inicial e mês final)
   calendar: { from: "2026-12", to: "2027-12" },
-
-  // Coordenadas das cidades para o mapa da turnê: "Cidade, País": [latitude, longitude]
-  // Cidade nova na agenda? Adicione aqui (dá para pegar no Google Maps).
-  home: "Campinas, Brazil",
-  places: {
-    "Campinas, Brazil": [-22.91, -47.06],
-    "São Paulo, Brazil": [-23.55, -46.63],
-    "Rio de Janeiro, Brazil": [-22.91, -43.17],
-    "Uberlândia, Brazil": [-18.92, -48.28],
-    "Curitiba, Brazil": [-25.43, -49.27],
-    "Cuiabá, Brazil": [-15.6, -56.1],
-    "Denver, USA": [39.74, -104.99],
-    "Miami, USA": [25.76, -80.19],
-    "Miami Beach, USA": [25.79, -80.13],
-    "New York, USA": [40.71, -74.0],
-    "Boston, USA": [42.36, -71.06],
-    "Taipei, Taiwan": [25.03, 121.56],
-    "Tokyo, Japan": [35.68, 139.69],
-    "Seoul, South Korea": [37.57, 126.98],
-    "Kuala Lumpur, Malaysia": [3.14, 101.69],
-    "Auckland, New Zealand": [-36.85, 174.76],
-    "Melbourne, Australia": [-37.81, 144.96],
-    "Katowice, Poland": [50.26, 19.02],
-    "Warsaw, Poland": [52.23, 21.01],
-    "Brno, Czech Republic": [49.19, 16.61],
-    "Paris, France": [48.86, 2.35],
-    "Lyon, France": [45.76, 4.84],
-    "Amsterdam, Netherlands": [52.37, 4.9],
-    "Portugal": [38.72, -9.14],
-    "Rome, Italy": [41.9, 12.5],
-    "Vietnam": [16.05, 108.2],
-    "Taiwan": [23.7, 120.96],
-    "Washington DC, USA": [38.91, -77.04],
-    "Bali, Indonesia": [-8.4, 115.19],
-    "Brisbane, Australia": [-27.47, 153.03],
-    "Croatia": [45.1, 15.2]
-  },
 
   // Fins de semana SEM evento (a chave é a sexta-feira, "AAAA-MM-DD"):
   //   { closed: true }  = não vão trabalhar; aparece "Indisponível", sem botão de convite
@@ -160,7 +124,7 @@ window.SITE = {
     { startDate: "2027-02-19", endDate: "2027-02-21", name: "Roma Brazil Vibes", location: "Rome, Italy", isLocation: false, instructor: "both" },
     { startDate: "2027-03-05", endDate: "2027-03-07", name: "Lambada Mastery", location: "Vietnam", isLocation: false, instructor: "matheus" },
     { startDate: "2027-03-12", endDate: "2027-03-28", name: { en: "Matheus in Taiwan", pt: "Matheus em Taiwan", es: "Matheus en Taiwán" }, location: "Taiwan", isLocation: true, instructor: "matheus" },
-    { startDate: "2027-04-02", endDate: "2027-04-04", name: "Zouk Heat", location: "Washington DC, USA", isLocation: false, link: "https://www.tickettailor.com/events/zoukheat", instructor: "both" },
+    { startDate: "2027-04-02", endDate: "2027-04-04", name: "Zouk Heat", location: "Washington DC, USA", short: "DC", isLocation: false, link: "https://www.tickettailor.com/events/zoukheat", instructor: "both" },
     { startDate: "2027-04-23", endDate: "2027-04-25", name: "Miami Zouk Festival", location: "Miami, USA", isLocation: false, instructor: "both" },
     { startDate: "2027-04-30", endDate: "2027-05-02", name: "Taiwan Zouk Festival", location: "Taipei, Taiwan", isLocation: false, link: "https://taiwanzoukfestival.com", instructor: "both" },
     { startDate: "2027-05-14", endDate: "2027-05-16", name: { en: "Matheus in Bali", pt: "Matheus em Bali", es: "Matheus en Bali" }, location: "Bali, Indonesia", isLocation: true, instructor: "matheus" },
