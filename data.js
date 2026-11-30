@@ -94,18 +94,6 @@ window.SITE = {
       price: "US$ 79",
       url: "https://lab.dance/n&m/product/cmbmrevq60004rsu91t1i9d0l?lid=cm6o3o8ve004n9xkl8kbho4pj",
       image: "/img/duo-sitting-480.webp"
-    },
-    {
-      title: "Choreo Journey 1",
-      tag: { en: "Class videos", pt: "Vídeos das aulas", es: "Videos de las clases" },
-      description: {
-        en: "Six mini choreographies in Zouk or Lambada from Nina's first Solo Choreo Journey, broken down with the technique behind each move. For leaders and followers.",
-        pt: "Seis mini coreografias de Zouk ou Lambada do primeiro Solo Choreo Journey da Nina, explicadas com a técnica por trás de cada movimento. Para condutores e conduzidos.",
-        es: "Seis mini coreografías de Zouk o Lambada del primer Solo Choreo Journey de Nina, explicadas con la técnica detrás de cada movimiento. Para leaders y followers."
-      },
-      price: "US$ 60",
-      url: "https://lab.dance/n&m/product/cmluueei002mnivq8itm6hfc2?lid=cm6o3o8ve004n9xkl8kbho4pj",
-      image: "/img/duo-bw-480.webp"
     }
   ],
 
@@ -120,18 +108,18 @@ window.SITE = {
 
     // ---- 2027 ----
     { startDate: "2027-01-15", endDate: "2027-01-17", name: "International Zouk Congress (IZC)", location: "São Paulo, Brazil", isLocation: false, instructor: "both" },
-    { startDate: "2027-02-12", endDate: "2027-02-14", name: "Warsaw Zouk Festival", location: "Warsaw, Poland", isLocation: false, instructor: "both" },
-    { startDate: "2027-02-19", endDate: "2027-02-21", name: "Roma Brazil Vibes", location: "Rome, Italy", isLocation: false, instructor: "both" },
-    { startDate: "2027-03-05", endDate: "2027-03-07", name: "Lambada Mastery", location: "Vietnam", isLocation: false, instructor: "matheus" },
+    { startDate: "2027-02-11", endDate: "2027-02-15", name: "Warsaw Zouk Festival", location: "Warsaw, Poland", isLocation: false, link: "https://zoukfestival.pl/", instructor: "both" },
+    { startDate: "2027-02-19", endDate: "2027-02-21", name: "Roma Brazil Vibes", location: "Rome, Italy", isLocation: false, instagram: "https://www.instagram.com/romabrazilvibes/", instructor: "both" },
+    { startDate: "2027-03-05", endDate: "2027-03-07", name: "Lambada Mastery", location: "Hanoi, Vietnam", isLocation: false, instructor: "matheus" },
     { startDate: "2027-03-12", endDate: "2027-03-28", name: { en: "Matheus in Taiwan", pt: "Matheus em Taiwan", es: "Matheus en Taiwán" }, location: "Taiwan", isLocation: true, instructor: "matheus" },
     { startDate: "2027-04-02", endDate: "2027-04-04", name: "Zouk Heat", location: "Washington DC, USA", short: "DC", isLocation: false, link: "https://www.tickettailor.com/events/zoukheat", instructor: "both" },
-    { startDate: "2027-04-23", endDate: "2027-04-25", name: "Miami Zouk Festival", location: "Miami, USA", isLocation: false, instructor: "both" },
+    { startDate: "2027-04-22", endDate: "2027-04-26", name: "Miami Beach Zouk Festival", location: "Miami Beach, USA", isLocation: false, instagram: "https://www.instagram.com/miamizoukfestival/", instructor: "both" },
     { startDate: "2027-04-30", endDate: "2027-05-02", name: "Taiwan Zouk Festival", location: "Taipei, Taiwan", isLocation: false, link: "https://taiwanzoukfestival.com", instructor: "both" },
     { startDate: "2027-05-14", endDate: "2027-05-16", name: { en: "Matheus in Bali", pt: "Matheus em Bali", es: "Matheus en Bali" }, location: "Bali, Indonesia", isLocation: true, instructor: "matheus" },
-    { startDate: "2027-05-21", endDate: "2027-05-23", name: "Zouk Central", location: "Auckland, New Zealand", isLocation: false, instructor: "both" },
-    { startDate: "2027-07-23", endDate: "2027-07-25", name: "Casa do Zouk", location: "Brisbane, Australia", isLocation: false, instructor: "both" },
-    { startDate: "2027-09-03", endDate: "2027-09-05", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instructor: "both" },
-    { startDate: "2027-09-10", endDate: "2027-09-12", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instructor: "both" },
+    { startDate: "2027-05-19", endDate: "2027-05-23", name: "Zouk Central", location: "Auckland, New Zealand", isLocation: false, link: "https://zoukcentral.co.nz/", instagram: "https://www.instagram.com/zoukcentralnz/", instructor: "both" },
+    { startDate: "2027-07-22", endDate: "2027-07-26", name: "Casa do Zouk", location: "Gold Coast, Australia", isLocation: false, link: "https://www.casadozouk.com.au/", instructor: "both" },
+    { startDate: "2027-09-03", endDate: "2027-09-05", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instagram: "https://www.instagram.com/zouktimeevents/", instructor: "both" },
+    { startDate: "2027-09-10", endDate: "2027-09-12", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instagram: "https://www.instagram.com/zouktimeevents/", instructor: "both" },
 
     // ---- Já passaram (ficam como histórico e na faixa de palcos) ----
     { startDate: "2025-01-08", endDate: "2025-01-12", name: "Rio Zouk Congress", location: "Rio de Janeiro, Brazil", isLocation: false, link: "https://lnk.bio/riozoukcongress", instructor: "both" },

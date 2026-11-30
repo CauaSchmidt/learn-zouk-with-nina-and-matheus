@@ -150,7 +150,7 @@ window.I18N = {
     "offer.online.cta": "Ver cursos e mentoria",
 
     "courses.title": "Cursos e mentoria",
-    "courses.lead": "Continue treinando entre um festival e outro. Comece pelos fundamentos, aprenda coreografias completas ou passe um ano dançando no Nina's Team.",
+    "courses.lead": "Continue treinando entre um festival e outro. Comece pelos fundamentos ou passe um ano dançando no Nina's Team.",
     "courses.all": "Todos os cursos no Lab",
     "mentor.label": "Um ano com a Nina",
     "mentor.text": "Um ano fazendo parte do time da Nina: você aprende coreografias solo e as técnicas que ela usa, dança as coreografias do time em eventos pelo mundo e tem aulas com professores convidados por ela.",
@@ -292,7 +292,7 @@ window.I18N = {
     "offer.online.cta": "Ver cursos y mentoría",
 
     "courses.title": "Cursos y mentoría",
-    "courses.lead": "Sigue entrenando entre festivales. Empieza por los fundamentos, aprende coreografías completas o pasa un año bailando en Nina's Team.",
+    "courses.lead": "Sigue entrenando entre festivales. Empieza por los fundamentos o pasa un año bailando en Nina's Team.",
     "courses.all": "Todos los cursos en Lab",
     "mentor.label": "Un año con Nina",
     "mentor.text": "Un año formando parte del equipo de Nina: aprendes coreografías en solo y las técnicas que ella usa, bailas las coreografías del equipo en eventos por todo el mundo y tomas clases con profesores invitados.",
