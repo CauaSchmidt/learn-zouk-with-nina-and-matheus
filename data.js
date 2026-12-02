@@ -77,8 +77,7 @@ window.SITE = {
     "2027-08-13": { region: "us" },
     "2027-08-20": { closed: true },
     "2027-08-27": { closed: true },
-    "2027-09-17": { region: "eu", weekdaysFrom: "2027-09-13" },
-    "2027-09-24": { region: "eu" }
+    "2027-09-17": { region: "eu", weekdaysFrom: "2027-09-13" }
   },
 
   // Cursos à venda no Lab (lab.dance)
@@ -120,6 +119,7 @@ window.SITE = {
     { startDate: "2027-07-22", endDate: "2027-07-26", name: "Casa do Zouk", location: "Gold Coast, Australia", isLocation: false, link: "https://www.casadozouk.com.au/", instructor: "both" },
     { startDate: "2027-09-03", endDate: "2027-09-05", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instagram: "https://www.instagram.com/zouktimeevents/", instructor: "both" },
     { startDate: "2027-09-10", endDate: "2027-09-12", name: "ZoukTime Croatia", location: "Croatia", isLocation: false, instagram: "https://www.instagram.com/zouktimeevents/", instructor: "both" },
+    { startDate: "2027-09-24", endDate: "2027-09-26", name: "Roma Brazil Festival", location: "Rome, Italy", isLocation: false, instagram: "https://www.instagram.com/romabrazilvibes/", instructor: "both" },
 
     // ---- Já passaram (ficam como histórico e na faixa de palcos) ----
     { startDate: "2025-01-08", endDate: "2025-01-12", name: "Rio Zouk Congress", location: "Rio de Janeiro, Brazil", isLocation: false, link: "https://lnk.bio/riozoukcongress", instructor: "both" },
