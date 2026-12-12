@@ -96,9 +96,9 @@ window.SITE = {
     }
   ],
 
-  // Nina's Team. Se um dia tiver link de inscrição, coloque em "url".
-  // Sem link, o botão abre o Instagram da Nina, onde ela posta a coreografia-desafio da audição.
-  mentoring: { url: "" },
+  // Nina's Team: o botão "Ver a audição no Instagram" abre este link (o vídeo da coreografia-desafio).
+  // Sem link, ele abre o perfil da Nina no Instagram.
+  mentoring: { url: "https://www.instagram.com/p/Dg0P9MPhzBz/" },
 
   events: [
     // ---- Dezembro 2026 (fonte: lab.dance/n&m) ----
