@@ -21,9 +21,9 @@ Edite só o `data.js`. As instruções estão no começo do arquivo.
 - **Calendário:** cada evento entra no fim de semana em que acontece. Fim de semana sem evento aparece como livre, com botão de convite pelo WhatsApp.
 - **Próxima parada e "Estamos aqui":** o cartão de destaque e o ponto vermelho no mapa mudam sozinhos pela data. O ponto vermelho aparece da segunda-feira da semana do evento até o último dia dele. Para ver como vai ficar numa data, abra o site com `?today=2026-12-04` no final do endereço.
 - **Cursos:** ficam na lista `products`, com o link de compra no Lab.
-- **WhatsApp:** o número principal (`whatsapp`, no `data.js`) é do Matheus. O da Nina (`whatsappNina`) recebe o que é só dela: dúvidas do Nina's Team e aula particular em evento marcado com `instructor: "nina"`.
+- **WhatsApp:** todos os contatos do site vão para o número da Nina (`whatsapp`, no `data.js`). Ao trocar, mude também o número escrito na seção de contato do `index.html`.
 - **Idiomas e Google:** o site tem três endereços, um por idioma: `/` (inglês), `/pt/` e `/es/`. É o mesmo `index.html`, copiado para as pastas `pt/` e `es/` na hora de publicar, e o idioma vem do endereço. O `sitemap.xml` lista os três para o Google. Ao mudar o conteúdo, atualize o `lastmod` do sitemap.
-- **Nina's Team:** o botão abre o Instagram da Nina (audição). Se um dia tiver link de inscrição, coloque em `mentoring.url`.
+- **Nina's Team:** o botão abre o vídeo da audição no Instagram (`mentoring.url`, no `data.js`). Sem link, abre o perfil da Nina.
 
 ## Ao publicar uma mudança
 

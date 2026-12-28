@@ -86,10 +86,9 @@
   }
 
   /* ================= WhatsApp ================= */
-  // to = "nina" manda para o WhatsApp da Nina; o resto vai para o principal (Matheus)
-  function waLink(message, to) {
-    var num = to === "nina" && S.contact.whatsappNina ? S.contact.whatsappNina : S.contact.whatsapp;
-    return "https://wa.me/" + num + "?text=" + encodeURIComponent(message);
+  // Todos os contatos do site vão para o mesmo número (o da Nina, em data.js)
+  function waLink(message) {
+    return "https://wa.me/" + S.contact.whatsapp + "?text=" + encodeURIComponent(message);
   }
   var mentorCta = $("#mentor-cta");
   if (S.mentoring && S.mentoring.url) {
@@ -98,15 +97,15 @@
     mentorCta.target = "_blank";
     mentorCta.rel = "noopener";
   }
-  // Aula particular num evento: só a Nina vai para o WhatsApp dela; só o Matheus, com "Oi Matheus"
+  // Aula particular num evento: o texto muda conforme quem vai dar aula lá
   function privateWa(e, date) {
     var where = evName(e) + (e.location ? " (" + e.location + ")" : "");
     var key = e.instructor === "nina" ? "wa.privateAtNina" : e.instructor === "matheus" ? "wa.privateAtMatheus" : "wa.privateAt";
-    return waLink(t(key, { event: where, date: date }), e.instructor);
+    return waLink(t(key, { event: where, date: date }));
   }
   function applyWhatsApp() {
     $$("[data-wa]").forEach(function (a) {
-      a.href = waLink(t(a.getAttribute("data-wa")), a.getAttribute("data-wa-to"));
+      a.href = waLink(t(a.getAttribute("data-wa")));
       a.target = "_blank";
       a.rel = "noopener";
     });
@@ -505,7 +504,7 @@
           "</div>";
       }).join("");
       if (info.nina && !w.past) {
-        out += '<div class="wk-acts">' + wkBtn(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText }), "nina"), t("cal.inviteNina"), true) + "</div>";
+        out += '<div class="wk-acts">' + wkBtn(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText })), t("cal.inviteNina"), true) + "</div>";
       }
     } else if (st === "region") {
       out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekendIn", { where: t("region.in." + info.region), date: dateText })), t("cta.invite")) + "</div>";
