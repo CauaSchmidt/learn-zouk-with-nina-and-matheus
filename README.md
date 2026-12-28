@@ -23,7 +23,7 @@ Edite só o `data.js`. As instruções estão no começo do arquivo.
 - **Cursos:** ficam na lista `products`, com o link de compra no Lab.
 - **WhatsApp:** todos os contatos do site vão para o número da Nina (`whatsapp`, no `data.js`). Ao trocar, mude também o número escrito na seção de contato do `index.html`.
 - **Idiomas e Google:** o site tem três endereços, um por idioma: `/` (inglês), `/pt/` e `/es/`. É o mesmo `index.html`, copiado para as pastas `pt/` e `es/` na hora de publicar, e o idioma vem do endereço. O `sitemap.xml` lista os três para o Google. Ao mudar o conteúdo, atualize o `lastmod` do sitemap.
-- **Nina's Team:** o botão abre o vídeo da audição no Instagram (`mentoring.url`, no `data.js`). Sem link, abre o perfil da Nina.
+- **Nina's Team:** as audições fecharam em 27/12/2026, então o cartão mostra o aviso de encerrado e o botão abre o Instagram da Nina. Se um dia reabrirem, os textos e o botão da audição estão no commit `fed62dd`.
 
 ## Ao publicar uma mudança
 

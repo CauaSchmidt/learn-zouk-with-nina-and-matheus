@@ -22,7 +22,7 @@
 */
 window.SITE = {
   contact: {
-    // WhatsApp da Nina: recebe todos os contatos do site (convites, aulas, Nina's Team).
+    // WhatsApp da Nina: recebe todos os contatos do site (convites, aulas, contato geral).
     // Ao trocar, mude também o número escrito na seção de contato do index.html.
     whatsapp: "5519989602696",
     email: "ninaandmatheus@gmail.com",
@@ -92,10 +92,6 @@ window.SITE = {
       image: "/img/duo-sitting-480.webp"
     }
   ],
-
-  // Nina's Team: o botão "Ver a audição no Instagram" abre este link (o vídeo da coreografia-desafio).
-  // Sem link, ele abre o perfil da Nina no Instagram.
-  mentoring: { url: "https://www.instagram.com/p/Dg0P9MPhzBz/" },
 
   events: [
     // ---- Dezembro 2026 (fonte: lab.dance/n&m) ----

@@ -90,13 +90,6 @@
   function waLink(message) {
     return "https://wa.me/" + S.contact.whatsapp + "?text=" + encodeURIComponent(message);
   }
-  var mentorCta = $("#mentor-cta");
-  if (S.mentoring && S.mentoring.url) {
-    mentorCta.removeAttribute("data-wa");
-    mentorCta.href = S.mentoring.url;
-    mentorCta.target = "_blank";
-    mentorCta.rel = "noopener";
-  }
   // Aula particular num evento: o texto muda conforme quem vai dar aula lá
   function privateWa(e, date) {
     var where = evName(e) + (e.location ? " (" + e.location + ")" : "");
