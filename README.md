@@ -19,6 +19,7 @@ Site estático: HTML, CSS e JavaScript puros, sem build. Funciona em qualquer ho
 Edite só o `data.js`. As instruções estão no começo do arquivo.
 
 - **Calendário:** cada evento entra no fim de semana em que acontece. Fim de semana sem evento aparece como livre, com botão de convite pelo WhatsApp.
+- **Meses que acabaram:** saem sozinhos da agenda no dia 1º do mês seguinte (hora do aparelho de quem visita). Não precisa apagar nada.
 - **Próxima parada e "Estamos aqui":** o cartão de destaque e o ponto vermelho no mapa mudam sozinhos pela data. O ponto vermelho aparece da segunda-feira da semana do evento até o último dia dele. Para ver como vai ficar numa data, abra o site com `?today=2026-12-04` no final do endereço.
 - **Cursos:** ficam na lista `products`, com o link de compra no Lab.
 - **WhatsApp:** todos os contatos do site vão para o número da Nina (`whatsapp`, no `data.js`). Ao trocar, mude também o número escrito na seção de contato do `index.html`.
