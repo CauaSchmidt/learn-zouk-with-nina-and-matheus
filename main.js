@@ -404,8 +404,11 @@
 
   var events = S.events.slice().sort(function (a, b) { return parse(a.startDate) - parse(b.startDate); });
   var months = [];
+  // Mês encerrado sai sozinho: no dia 1º a agenda já começa no mês novo
   (function buildMonths() {
     var from = parse(S.calendar.from + "-01");
+    var thisMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    var carry = [];
     var to = parse(S.calendar.to + "-01");
     for (var d = new Date(from); d <= to; d.setMonth(d.getMonth() + 1)) {
       var weekends = [];
@@ -420,7 +423,13 @@
           events: events.filter(function (e) { return parse(e.startDate) <= sun && parse(e.endDate) >= fri; })
         });
       }
-      months.push({ date: new Date(d), key: d.getFullYear() + "-" + (d.getMonth() + 1), weekends: weekends });
+      if (d < thisMonth) {
+        // Fim de semana na virada do mês, com evento ainda em andamento: passa para o mês novo
+        carry = weekends.filter(function (w) { return !w.past && w.events.length; });
+        continue;
+      }
+      months.push({ date: new Date(d), key: d.getFullYear() + "-" + (d.getMonth() + 1), weekends: carry.concat(weekends) });
+      carry = [];
     }
   })();
 

@@ -37,7 +37,8 @@ window.SITE = {
     instagramMatheus: "https://www.instagram.com/thsfranco"
   },
 
-  // Período mostrado no calendário (mês inicial e mês final)
+  // Período mostrado no calendário (mês inicial e mês final).
+  // Os meses que já acabaram saem sozinhos no dia 1º; não precisa mexer aqui.
   calendar: { from: "2026-12", to: "2027-12" },
 
   // Fins de semana SEM evento (a chave é a sexta-feira, "AAAA-MM-DD"):
