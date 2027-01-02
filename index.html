@@ -30,7 +30,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/anybody-normal-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-normal-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="/img/hero-duo-800.webp" imagesrcset="/img/hero-duo-480.webp 480w, /img/hero-duo-800.webp 800w, /img/hero-duo-1280.webp 1280w" imagesizes="(max-width: 960px) 76vw, 420px" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css?v=20261229-1">
+  <link rel="stylesheet" href="/styles.css?v=20270102-1">
   <script>
     (function () {
       var d = document.documentElement, done = function () { d.classList.add("is-ready"); };
@@ -236,6 +236,18 @@
         </div>
       </div>
       <div class="months" id="months" tabindex="0" role="region" aria-label="Tour calendar" data-i18n-attr="aria-label:cal.title"></div>
+      <div class="wrap">
+        <div class="cal-follow">
+          <div>
+            <h3 data-i18n="follow.title">Keep our dates in your calendar</h3>
+            <p data-i18n="follow.text">Add it once and new dates show up on their own. On Android, do it from a computer.</p>
+          </div>
+          <div class="cal-follow-acts">
+            <a class="btn btn-sm btn-ghost" id="follow-google" href="#calendar" target="_blank" rel="noopener">Google Calendar</a>
+            <a class="btn btn-sm btn-ghost" id="follow-apple" href="#calendar">iPhone / Mac</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- COURSES & MENTORING -->
@@ -431,6 +443,7 @@
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#watch" data-i18n="nav.watch">Watch</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
+          <a href="/press/" data-i18n="nav.press">Press kit</a>
         </nav>
         <ul>
           <li><a href="https://www.instagram.com/ninaandmatheus" target="_blank" rel="noopener">Instagram</a></li>
@@ -444,8 +457,66 @@
     </div>
   </footer>
 
-  <script src="/data.js?v=20261229-1"></script>
-  <script src="/i18n.js?v=20261229-1"></script>
-  <script src="/main.js?v=20261229-1"></script>
+  <!-- FORMULÁRIO DE CONVITE: monta a mensagem e abre o WhatsApp (ou o e-mail) com ela pronta -->
+  <dialog class="invite" id="invite" aria-labelledby="invite-title">
+    <form class="invite-form" id="invite-form" novalidate>
+      <header class="invite-head">
+        <h2 id="invite-title" data-i18n="inv.title">Invite us to your event</h2>
+        <button class="invite-close" type="button" aria-label="Close" data-i18n-attr="aria-label:menu.close"><span aria-hidden="true"></span></button>
+      </header>
+      <div class="invite-body">
+        <div class="field">
+          <label for="inv-event" data-i18n="inv.event">Event or studio</label>
+          <input id="inv-event" name="event" type="text" maxlength="120" autocomplete="off" required aria-describedby="inv-event-err">
+          <p class="field-err" id="inv-event-err" data-i18n="inv.eventErr" hidden>Tell us the name of the event or studio.</p>
+        </div>
+        <div class="field">
+          <label for="inv-city" data-i18n="inv.city">City and country</label>
+          <input id="inv-city" name="city" type="text" maxlength="120" autocomplete="off" required aria-describedby="inv-city-err">
+          <p class="field-err" id="inv-city-err" data-i18n="inv.cityErr" hidden>Tell us where it is.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inv-from" data-i18n="inv.from">First day</label>
+            <input id="inv-from" name="from" type="date">
+          </div>
+          <div class="field">
+            <label for="inv-to" data-i18n="inv.to">Last day</label>
+            <input id="inv-to" name="to" type="date">
+          </div>
+          <p class="invite-avail" id="invite-avail" role="status"></p>
+        </div>
+        <fieldset class="field">
+          <legend data-i18n="inv.wants">What would you like?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="wants" value="workshops"><span data-i18n="inv.w.workshops">Workshops</span></label>
+            <label class="chip"><input type="checkbox" name="wants" value="show"><span data-i18n="inv.w.show">Show</span></label>
+            <label class="chip"><input type="checkbox" name="wants" value="dj"><span data-i18n="inv.w.dj">DJ set</span></label>
+            <label class="chip"><input type="checkbox" name="wants" value="judging"><span data-i18n="inv.w.judging">Judging</span></label>
+            <label class="chip"><input type="checkbox" name="wants" value="private"><span data-i18n="inv.w.private">Private lessons</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="inv-name" data-i18n="inv.name">Your name</label>
+          <input id="inv-name" name="name" type="text" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="inv-note"><span data-i18n="inv.note">Anything else?</span> <small data-i18n="inv.optional">optional</small></label>
+          <textarea id="inv-note" name="note" rows="2" maxlength="600"></textarea>
+        </div>
+      </div>
+      <footer class="invite-foot">
+        <a class="btn" id="invite-wa" href="#contact" target="_blank" rel="noopener" data-i18n="inv.send">Send on WhatsApp</a>
+        <a class="btn btn-ghost" id="invite-mail" href="#contact" data-i18n="inv.mail">Email</a>
+        <button type="submit" hidden></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/data.js?v=20270102-1"></script>
+  <!-- Agenda editada pelo painel (vem do servidor). Se não carregar, vale a do data.js -->
+  <script src="/agenda.js"></script>
+  <script src="/i18n.js?v=20270102-1"></script>
+  <script src="/main.js?v=20270102-1"></script>
 </body>
 </html>

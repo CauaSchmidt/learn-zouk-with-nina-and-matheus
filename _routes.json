@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/agenda.js", "/calendar.ics", "/api/*"], "exclude": [] }

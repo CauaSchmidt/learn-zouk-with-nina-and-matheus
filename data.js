@@ -1,7 +1,10 @@
 /*
   CONTEÚDO EDITÁVEL DO SITE
   ------------------------------------------------------------
-  Para atualizar agenda, cursos, vídeos ou contatos, mexa só neste arquivo.
+  Para atualizar cursos, vídeos ou contatos, mexa só neste arquivo.
+
+  AGENDA: depois que alguém salva no painel (learnzouk.com/painel/), vale a agenda do painel,
+  e os eventos e fins de semana daqui viram só reserva. Nesse caso, mude a agenda pelo painel.
 
   Textos com tradução usam { en: "...", pt: "...", es: "..." }.
   Se só tiver o inglês, pode escrever o texto direto, entre aspas.

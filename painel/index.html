@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel da agenda</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ebdcd0">
+  <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20270102-1">
+  <link rel="stylesheet" href="/painel/painel.css?v=20270102-1">
+</head>
+<body data-tone="sand" class="painel">
+  <!-- ENTRAR -->
+  <main class="login" id="login" hidden>
+    <form id="login-form">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>Agenda do site</h1>
+      <div class="field">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required>
+        <p class="field-err" id="login-err" role="alert" hidden></p>
+      </div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- AGENDA -->
+  <div id="app" hidden>
+    <header class="p-head">
+      <div class="p-wrap">
+        <h1>Agenda</h1>
+        <nav>
+          <a class="p-link" href="/#calendar" target="_blank" rel="noopener">Ver o site</a>
+          <button class="p-link" type="button" id="sair">Sair</button>
+        </nav>
+      </div>
+    </header>
+    <main class="p-wrap">
+      <p class="p-lead">Toque em um fim de semana para mudar.</p>
+      <div id="meses"></div>
+      <div class="p-ate field">
+        <label for="ate">Mostrar a agenda no site até</label>
+        <select id="ate"></select>
+      </div>
+    </main>
+    <div class="p-bar"><button class="btn" type="button" id="novo">Novo evento</button></div>
+  </div>
+
+  <p class="p-toast" id="toast" role="status" hidden><span></span><button type="button" hidden>Desfazer</button></p>
+
+  <!-- FIM DE SEMANA -->
+  <dialog class="invite" id="d-fds" aria-labelledby="fds-t">
+    <form class="invite-form" novalidate>
+      <header class="invite-head"><h2 id="fds-t"></h2><button class="invite-close" type="button" aria-label="Fechar"><span aria-hidden="true"></span></button></header>
+      <div class="invite-body">
+        <div id="fds-eventos" class="p-eventos"></div>
+        <fieldset class="field" id="fds-estado">
+          <legend>Vocês estão</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="estado" value="free"><span>Livres</span></label>
+            <label class="chip"><input type="radio" name="estado" value="eu"><span>Livres na Europa</span></label>
+            <label class="chip"><input type="radio" name="estado" value="us"><span>Livres nos EUA</span></label>
+            <label class="chip"><input type="radio" name="estado" value="br"><span>Livres no Brasil</span></label>
+            <label class="chip"><input type="radio" name="estado" value="closed"><span>Indisponíveis</span></label>
+          </div>
+        </fieldset>
+        <div class="field" id="fds-semana">
+          <label for="fds-desde">Livres também durante a semana, desde <small>opcional</small></label>
+          <input type="date" id="fds-desde">
+        </div>
+        <fieldset class="field" id="fds-nina">
+          <legend>E a Nina, enquanto o Matheus viaja?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="nina" value=""><span>Não mostrar</span></label>
+            <label class="chip"><input type="radio" name="nina" value="br"><span>Disponível no Brasil</span></label>
+            <label class="chip"><input type="radio" name="nina" value="eu"><span>Na Europa</span></label>
+            <label class="chip"><input type="radio" name="nina" value="us"><span>Nos EUA</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <footer class="invite-foot">
+        <button class="btn" type="submit" id="fds-salvar">Salvar</button>
+        <button class="btn btn-ghost" type="button" id="fds-novo">Colocar um evento</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- EVENTO -->
+  <dialog class="invite" id="d-ev" aria-labelledby="ev-t">
+    <form class="invite-form" novalidate>
+      <header class="invite-head"><h2 id="ev-t"></h2><button class="invite-close" type="button" aria-label="Fechar"><span aria-hidden="true"></span></button></header>
+      <div class="invite-body">
+        <div class="field"><label for="ev-nome">Nome do evento</label><input id="ev-nome" type="text" maxlength="120" autocomplete="off"></div>
+        <div class="field"><label for="ev-local">Cidade e país, em inglês</label><input id="ev-local" type="text" maxlength="120" autocomplete="off" placeholder="Rome, Italy"></div>
+        <div class="field-row">
+          <div class="field"><label for="ev-de">Primeiro dia</label><input id="ev-de" type="date"></div>
+          <div class="field"><label for="ev-ate">Último dia</label><input id="ev-ate" type="date"></div>
+          <p class="invite-avail p-aviso" id="ev-aviso" role="status"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Quem vai</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="quem" value="both"><span>Os dois</span></label>
+            <label class="chip"><input type="radio" name="quem" value="nina"><span>Só a Nina</span></label>
+            <label class="chip"><input type="radio" name="quem" value="matheus"><span>Só o Matheus</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>O que é</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="tipo" value="festival"><span>Festival ou congresso</span></label>
+            <label class="chip"><input type="radio" name="tipo" value="aulas"><span>Aulas em uma cidade</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="ev-ig">Instagram do evento <small>opcional</small></label><input id="ev-ig" type="text" maxlength="300" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@evento"></div>
+        <div class="field"><label for="ev-site">Site do evento <small>opcional</small></label><input id="ev-site" type="text" inputmode="url" maxlength="500" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="evento.com"></div>
+        <p class="field-err" id="ev-err" role="alert" hidden></p>
+      </div>
+      <footer class="invite-foot">
+        <button class="btn" type="submit">Salvar</button>
+        <button class="btn btn-ghost p-apagar" type="button" id="ev-apagar">Apagar evento</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/painel/painel.js?v=20270102-1"></script>
+</body>
+</html>

@@ -2,6 +2,12 @@
   "use strict";
 
   var S = window.SITE;
+  // Agenda salva no painel: troca a do data.js
+  if (window.AGENDA && Array.isArray(window.AGENDA.events)) {
+    S.events = window.AGENDA.events;
+    S.weekends = window.AGENDA.weekends || {};
+    if (window.AGENDA.calendar) S.calendar = window.AGENDA.calendar;
+  }
   var I18N = window.I18N;
   var doc = document.documentElement;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -394,6 +400,8 @@
   }
   function rangeLabel(a, b) {
     var sameMonth = a.getMonth() === b.getMonth();
+    // Evento de um dia só
+    if (isoDay(a) === isoDay(b)) return lang === "en" ? monthShort(a) + " " + a.getDate() : a.getDate() + " " + monthShort(a);
     if (lang === "en") {
       return monthShort(a) + " " + a.getDate() + "–" + (sameMonth ? "" : monthShort(b) + " ") + b.getDate();
     }
@@ -484,8 +492,12 @@
     }
     return null;
   }
-  function wkBtn(href, label, ghost) {
-    return '<a class="wk-btn' + (ghost ? " is-ghost" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  function wkBtn(href, label, ghost, attrs) {
+    return '<a class="wk-btn' + (ghost ? " is-ghost" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener"' + (attrs || "") + ">" + esc(label) + "</a>";
+  }
+  // Convite a partir da agenda: abre o formulário com o fim de semana já preenchido
+  function inviteAttrs(w, who) {
+    return ' data-invite="' + isoDay(w.fri) + "/" + isoDay(w.sun) + '"' + (who ? ' data-who="' + who + '"' : "");
   }
 
   // O que aparece ao clicar no fim de semana
@@ -506,12 +518,12 @@
           "</div>";
       }).join("");
       if (info.nina && !w.past) {
-        out += '<div class="wk-acts">' + wkBtn(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText })), t("cal.inviteNina"), true) + "</div>";
+        out += '<div class="wk-acts">' + wkBtn(waLink(t("wa.ninaIn", { where: t("region.in." + info.nina), date: dateText })), t("cal.inviteNina"), true, inviteAttrs(w, "nina")) + "</div>";
       }
     } else if (st === "region") {
-      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekendIn", { where: t("region.in." + info.region), date: dateText })), t("cta.invite")) + "</div>";
+      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekendIn", { where: t("region.in." + info.region), date: dateText })), t("cta.invite"), false, inviteAttrs(w)) + "</div>";
     } else {
-      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekend", { date: dateText })), t("cta.invite")) + "</div>";
+      out = '<div class="wk-acts">' + wkBtn(waLink(t("wa.weekend", { date: dateText })), t("cta.invite"), false, inviteAttrs(w)) + "</div>";
     }
     return '<div class="wk-detail-body">' + out + "</div>";
   }
@@ -663,6 +675,114 @@
   monthsEl.addEventListener("scroll", function () {
     if (!calTicking) { calTicking = true; requestAnimationFrame(function () { updateActiveChip(); calTicking = false; }); }
   }, { passive: true });
+
+  /* ================= Agenda no calendário da pessoa ================= */
+  (function followLinks() {
+    var feed = "webcal://" + location.host + "/calendar.ics";
+    $("#follow-apple").href = feed;
+    $("#follow-google").href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(feed);
+  })();
+
+  /* ================= Formulário de convite ================= */
+  var invite = $("#invite");
+  var inviteForm = $("#invite-form");
+  var inviteWho = null;
+  var f = inviteForm.elements;
+
+  function dayRange(a, b) {
+    return rangeLabel(a, b) + (lang === "en" ? ", " : " ") + b.getFullYear();
+  }
+  function inviteDates() {
+    var a = f.from.value, b = f.to.value;
+    if (!a && !b) return null;
+    a = parse(a || b); b = parse(b || isoDay(a));
+    return b < a ? { a: b, b: a } : { a: a, b: b };
+  }
+  // Diz na hora se eles já têm algo marcado nas datas pedidas
+  function availability() {
+    var d = inviteDates();
+    if (!d) return "";
+    var busy = events.filter(function (e) { return parse(e.startDate) <= d.b && parse(e.endDate) >= d.a; });
+    var wks = [];
+    months.forEach(function (mo) { mo.weekends.forEach(function (w) { if (w.fri <= d.b && w.sun >= d.a) wks.push(w); }); });
+    var infos = wks.map(weekInfo);
+    var nina = infos.filter(function (i) { return i.nina; })[0];
+    var both = busy.filter(function (e) { return e.instructor === "both"; })[0];
+    var one = both || busy[0];
+    if (one) {
+      var who = one.instructor === "both" ? "busy" : one.instructor === "nina" ? "busyNina" : "busyMatheus";
+      return t("inv." + who, { event: evName(one), dates: rangeYear(one) }) +
+        (!both && one.instructor === "matheus" && nina ? " " + t("cal.ninaIn", { where: t("region.in." + nina.nina) }) + "." : "");
+    }
+    if (infos.some(function (i) { return i.closed; })) return t("inv.closed");
+    var region = infos.filter(function (i) { return i.region; })[0];
+    if (region) return t("inv.region", { where: t("region.in." + region.region) });
+    return wks.length ? t("inv.free") : "";
+  }
+  function inviteMessage() {
+    var val = function (n) { return f[n].value.trim(); };
+    var d = inviteDates();
+    var wants = $$('input[name="wants"]:checked', inviteForm).map(function (c) { return t("inv.m." + c.value); });
+    var rows = [["event", val("event")], ["city", val("city")], ["dates", d ? dayRange(d.a, d.b) : t("inv.m.noDates")],
+      ["wants", wants.join(", ")], ["name", val("name")]];
+    var out = t(inviteWho === "nina" ? "inv.m.helloNina" : "inv.m.hello") + "\n\n" +
+      rows.filter(function (r) { return r[1]; }).map(function (r) { return t("inv.m." + r[0]) + ": " + r[1]; }).join("\n");
+    return val("note") ? out + "\n\n" + val("note") : out;
+  }
+  function updateInvite() {
+    $("#invite-avail").textContent = availability();
+    var msg = inviteMessage();
+    $("#invite-wa").href = waLink(msg);
+    $("#invite-mail").href = "mailto:" + S.contact.email + "?subject=" + encodeURIComponent(t("inv.m.subject") + (f.event.value.trim() ? ": " + f.event.value.trim() : "")) +
+      "&body=" + encodeURIComponent(msg.replace(/\n/g, "\r\n"));
+  }
+  function checkField(el) {
+    var ok = !!el.value.trim();
+    el.setAttribute("aria-invalid", String(!ok));
+    $("#" + el.id + "-err").hidden = ok;
+    return ok;
+  }
+  function checkInvite() {
+    var bad = [f.event, f.city].filter(function (el) { return !checkField(el); });
+    if (bad.length) bad[0].focus();
+    return !bad.length;
+  }
+  function openInvite(range, who) {
+    if (menu.classList.contains("is-open")) setMenu(false);
+    inviteWho = who || null;
+    f.from.min = f.to.min = isoDay(today);
+    if (range) { var p = range.split("/"); f.from.value = p[0]; f.to.value = p[1]; }
+    $("#invite-title").textContent = t(inviteWho === "nina" ? "inv.titleNina" : "inv.titleBoth");
+    updateInvite();
+    doc.classList.add("dialog-open");
+    invite.showModal();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('[data-wa="wa.invite"], [data-invite]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !invite.showModal) return;
+    e.preventDefault();
+    openInvite(a.getAttribute("data-invite"), a.getAttribute("data-who"));
+  });
+  inviteForm.addEventListener("input", function (e) {
+    // Último dia nunca antes do primeiro
+    if (e.target === f.from) {
+      f.to.min = f.from.value || isoDay(today);
+      if (f.to.value && f.from.value && f.to.value < f.from.value) f.to.value = f.from.value;
+    }
+    if (e.target.getAttribute("aria-invalid") === "true") checkField(e.target);
+    updateInvite();
+  });
+  ["#invite-wa", "#invite-mail"].forEach(function (sel) {
+    $(sel).addEventListener("click", function (e) {
+      updateInvite();
+      if (!checkInvite()) { e.preventDefault(); return; }
+      setTimeout(function () { invite.close(); }, 400);
+    });
+  });
+  inviteForm.addEventListener("submit", function (e) { e.preventDefault(); $("#invite-wa").click(); });
+  $(".invite-close").addEventListener("click", function () { invite.close(); });
+  invite.addEventListener("mousedown", function (e) { if (e.target === invite) invite.close(); });
+  invite.addEventListener("close", function () { doc.classList.remove("dialog-open"); });
 
   /* ================= Vídeos ================= */
   var player = $("#player");

@@ -16,7 +16,9 @@ Site estático: HTML, CSS e JavaScript puros, sem build. Funciona em qualquer ho
 
 ## Atualizar agenda, cursos, vídeos ou contatos
 
-Edite só o `data.js`. As instruções estão no começo do arquivo.
+Cursos, vídeos e contatos: edite só o `data.js`. As instruções estão no começo do arquivo.
+
+**Agenda: pelo painel, em learnzouk.com/painel/** (funciona no celular). Assim que alguém salva lá, vale a agenda do painel, e a do `data.js` vira só reserva, usada se o servidor falhar.
 
 - **Calendário:** cada evento entra no fim de semana em que acontece. Fim de semana sem evento aparece como livre, com botão de convite pelo WhatsApp.
 - **Meses que acabaram:** saem sozinhos da agenda no dia 1º do mês seguinte (hora do aparelho de quem visita). Não precisa apagar nada.
@@ -25,6 +27,22 @@ Edite só o `data.js`. As instruções estão no começo do arquivo.
 - **WhatsApp:** todos os contatos do site vão para o número da Nina (`whatsapp`, no `data.js`). Ao trocar, mude também o número escrito na seção de contato do `index.html`.
 - **Idiomas e Google:** o site tem três endereços, um por idioma: `/` (inglês), `/pt/` e `/es/`. É o mesmo `index.html`, copiado para as pastas `pt/` e `es/` na hora de publicar, e o idioma vem do endereço. O `sitemap.xml` lista os três para o Google. Ao mudar o conteúdo, atualize o `lastmod` do sitemap.
 - **Nina's Team:** as audições fecharam em 27/12/2026, então o cartão mostra o aviso de encerrado e o botão abre o Instagram da Nina. Se um dia reabrirem, os textos e o botão da audição estão no commit `fed62dd`.
+
+## Painel, convite, material e calendário
+
+- **Painel (`painel/`):** lê e salva pela `/api/`, que fica no `_worker.js`. As versões antigas da agenda ficam guardadas no banco. Precisa, no projeto da Cloudflare (Settings), do banco D1 ligado com o nome `DB` e do segredo `PAINEL_SENHA` (12 caracteres ou mais). Trocar a senha desconecta todo mundo.
+- **Convite:** os botões "Invite us" abrem um formulário que monta a mensagem e abre o WhatsApp ou o e-mail. Nada fica guardado no site.
+- **Material para eventos (`press/`):** textos e lista de fotos em `press/textos.js`. O zip é refeito pelo `montar.mjs`. Link em português: `/press/?lang=pt`.
+- **Calendário para assinar:** `/calendar.ics`, gerado da mesma agenda.
+- **`_routes.json`:** só `/agenda.js`, `/calendar.ics` e `/api/*` passam pelo servidor; o resto do site é arquivo parado.
+
+## Montar o pacote para publicar
+
+```
+node montar.mjs 20270102-1
+```
+
+Troca o `?v=` em todas as páginas, refaz o material para eventos, cria `pt/` e `es/` e gera o `publicar.zip` na pasta de cima. É esse zip que vai para a Cloudflare. Os passos manuais abaixo ficam como explicação.
 
 ## Ao publicar uma mudança
 
@@ -39,7 +57,7 @@ O site abre em inglês e tem botões EN / PT / ES no topo. A escolha fica salva 
 Abra o `index.html` no navegador, ou rode um servidor local na pasta:
 
 ```
-npx serve .
+node ../serve.js
 ```
 
 ## Antes de publicar no learnzouk.com
