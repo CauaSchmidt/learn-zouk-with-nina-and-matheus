@@ -7,6 +7,7 @@
 .press h1 { font-size: clamp(42px, 7vw, 92px); font-weight: 720; font-stretch: 125%; line-height: .98; letter-spacing: -.03em; text-wrap: balance; }
 .press-hero p { margin-top: 18px; max-width: 32rem; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: var(--muted); }
 .press-all { gap: 10px; min-height: 60px; }
+.press-all[aria-busy="true"] { cursor: progress; }
 .press-all small { font: italic 400 15px/1 var(--font-text); opacity: .8; }
 .press-sub { margin-top: 10px; color: var(--muted); }
 

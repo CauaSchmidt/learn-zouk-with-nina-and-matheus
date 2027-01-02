@@ -1,6 +1,6 @@
 /*
   MONTA O PACOTE PARA PUBLICAR:  node montar.mjs [versão] [pasta de saída]
-  1. Copia as fotos em alta para press/photos e refaz o zip do material para eventos.
+  1. Copia as fotos em alta para press/photos (o zip do material é montado na página, ao clicar).
   2. Troca o ?v= dos arquivos pela versão informada (ex.: 20270102-1).
   3. Junta tudo na pasta de saída (padrão: ../publicar) e cria ../publicar.zip para enviar na Cloudflare.
 */
@@ -20,23 +20,12 @@ const fresh = (dir) => { fs.rmSync(dir, { recursive: true, force: true }); fs.mk
 
 /* ---------- Material para eventos ---------- */
 const press = load("press/textos.js", "PRESS");
-const tmp = fs.mkdtempSync(path.join(site, "..", ".material-"));
-for (const d of ["photos", "logo"]) fs.mkdirSync(path.join(tmp, d));
+let bytes = fs.readdirSync(at("press/logo")).reduce((n, f) => n + fs.statSync(at("press/logo", f)).size, 0);
 for (const p of press.photos) {
   fs.copyFileSync(at("img/originais", p.src + ".jpg"), at("press/photos", p.file + ".jpg"));
-  fs.copyFileSync(at("img/originais", p.src + ".jpg"), path.join(tmp, "photos", p.file + ".jpg"));
+  bytes += fs.statSync(at("press/photos", p.file + ".jpg")).size;
 }
-for (const f of fs.readdirSync(at("press/logo"))) fs.copyFileSync(at("press/logo", f), path.join(tmp, "logo", f));
-for (const l of ["en", "pt", "es"]) {
-  const u = press.ui[l];
-  fs.writeFileSync(path.join(tmp, `bios-${l}.txt`), "\ufeff" + (press.bios.map((b) => `${b.name.toUpperCase()}\n\n${u.short}:\n${b.short[l]}\n\n${u.long}:\n${b.long[l]}`).join("\n\n\n") +
-    `\n\n\n${u.tags}: ${press.tags.map((t) => t.at).join("  ")}\n`).replace(/\n/g, "\r\n"));
-}
-const kit = at("press/nina-and-matheus-press-kit.zip");
-fs.rmSync(kit, { force: true });
-execFileSync(tar, ["-a", "-cf", kit, "photos", "logo", "bios-en.txt", "bios-pt.txt", "bios-es.txt"], { cwd: tmp });
-fs.rmSync(tmp, { recursive: true, force: true });
-const mb = Math.max(1, Math.round(fs.statSync(kit).size / 1048576));
+const mb = Math.max(1, Math.round(bytes / 1048576));
 fs.writeFileSync(at("press/textos.js"), fs.readFileSync(at("press/textos.js"), "utf8").replace(/zipMb: \d+/, "zipMb: " + mb));
 
 /* ---------- Versão ---------- */
@@ -63,4 +52,5 @@ const zip = out + ".zip";
 fs.rmSync(zip, { force: true });
 execFileSync(tar, ["-a", "-cf", zip, ...fs.readdirSync(out)], { cwd: out });
 const count = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(path.join(d, e.name)) : 1), 0);
+if (fs.statSync(zip).size > 10e6) console.warn("Atenção: acima de 10 MB, o envio automático pelo navegador não aceita.");
 console.log(`Pronto: ${count(out)} arquivos, ${(fs.statSync(zip).size / 1048576).toFixed(1)} MB → ${zip}\nMaterial para eventos: ${mb} MB`);

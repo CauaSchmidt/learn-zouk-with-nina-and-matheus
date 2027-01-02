@@ -1,13 +1,13 @@
 /*
   MATERIAL PARA EVENTOS: textos da página /press/
-  Para mudar uma bio, edite aqui nas três línguas e rode  node montar.mjs  (refaz o zip).
+  Para mudar uma bio, edite aqui nas três línguas. O "Baixar tudo" é montado na hora, com os textos daqui.
 */
 window.PRESS = {
   ui: {
     en: {
       title: "Press kit | Nina & Matheus", back: "Back to the site",
       h1: "Press kit", lead: "Photos, bios and logo to announce Nina & Matheus at your event.",
-      all: "Download everything", allNote: "zip, {mb} MB",
+      all: "Download everything", allNote: "zip, {mb} MB", preparing: "preparing {n}%", failed: "didn't work, try again",
       bios: "Bios", short: "Short", long: "Long", copy: "Copy", copied: "Copied",
       photos: "Photos", photosLead: "Click a photo to download it in high resolution.", download: "Download",
       logo: "Logo", logoLight: "White, for dark backgrounds", logoDark: "Black, for light backgrounds",
@@ -17,7 +17,7 @@ window.PRESS = {
     pt: {
       title: "Material para eventos | Nina & Matheus", back: "Voltar para o site",
       h1: "Material para eventos", lead: "Fotos, bios e logo para anunciar Nina & Matheus no seu evento.",
-      all: "Baixar tudo", allNote: "zip, {mb} MB",
+      all: "Baixar tudo", allNote: "zip, {mb} MB", preparing: "preparando {n}%", failed: "não deu certo, tente de novo",
       bios: "Bios", short: "Curta", long: "Longa", copy: "Copiar", copied: "Copiado",
       photos: "Fotos", photosLead: "Clique em uma foto para baixar em alta resolução.", download: "Baixar",
       logo: "Logo", logoLight: "Branco, para fundo escuro", logoDark: "Preto, para fundo claro",
@@ -27,7 +27,7 @@ window.PRESS = {
     es: {
       title: "Material para eventos | Nina & Matheus", back: "Volver al sitio",
       h1: "Material para eventos", lead: "Fotos, bios y logo para anunciar a Nina & Matheus en tu evento.",
-      all: "Descargar todo", allNote: "zip, {mb} MB",
+      all: "Descargar todo", allNote: "zip, {mb} MB", preparing: "preparando {n}%", failed: "no funcionó, inténtalo de nuevo",
       bios: "Bios", short: "Corta", long: "Larga", copy: "Copiar", copied: "Copiado",
       photos: "Fotos", photosLead: "Haz clic en una foto para descargarla en alta resolución.", download: "Descargar",
       logo: "Logo", logoLight: "Blanco, para fondo oscuro", logoDark: "Negro, para fondo claro",

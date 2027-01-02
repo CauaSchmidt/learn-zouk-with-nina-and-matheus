@@ -64,5 +64,56 @@
     var l = e.target.closest(".lang button");
     if (l) { lang = l.getAttribute("data-lang"); try { localStorage.setItem("lz-lang", lang); } catch (x) { /* ignora */ } draw(); }
   });
+
+  /* ---------- Baixar tudo: junta fotos, logo e bios num zip na hora ---------- */
+  var table = [];
+  for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; table[n] = c >>> 0; }
+  function crc32(u8) { var c = 0xffffffff; for (var i = 0; i < u8.length; i++) c = table[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  // Zip simples, sem compactar (as fotos já são compactadas)
+  function zip(files) {
+    var enc = new TextEncoder(), parts = [], central = [], offset = 0, size = 0;
+    var d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, date = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate();
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), crc = crc32(f.data), len = f.data.length;
+      var common = function (v, o) {
+        v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 4, 0, true); v.setUint16(o + 6, time, true); v.setUint16(o + 8, date, true);
+        v.setUint32(o + 10, crc, true); v.setUint32(o + 14, len, true); v.setUint32(o + 18, len, true); v.setUint16(o + 22, name.length, true);
+      };
+      var h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); common(h, 4);
+      var e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); common(e, 6); e.setUint32(42, offset, true);
+      parts.push(h.buffer, name, f.data); central.push(e.buffer, name);
+      offset += 30 + name.length + len; size += 46 + name.length;
+    });
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, size, true); end.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end.buffer]), { type: "application/zip" });
+  }
+  function bioFile(l) {
+    var u = P.ui[l], text = P.bios.map(function (b) {
+      return b.name.toUpperCase() + "\n\n" + u.short + ":\n" + b.short[l] + "\n\n" + u.long + ":\n" + b.long[l];
+    }).join("\n\n\n") + "\n\n\n" + u.tags + ": " + P.tags.map(function (g) { return g.at; }).join("  ") + "\n";
+    return { name: "bios-" + l + ".txt", data: new TextEncoder().encode("\ufeff" + text.replace(/\n/g, "\r\n")) };
+  }
+  $("#zip").addEventListener("click", function () {
+    var btn = this, note = $("#zip-note"), done = 0;
+    if (btn.getAttribute("aria-busy") === "true") return;
+    var list = P.photos.map(function (p) { return "photos/" + p.file + ".jpg"; }).concat(["logo/nina-and-matheus-logo-white.png", "logo/nina-and-matheus-logo-black.png"]);
+    btn.setAttribute("aria-busy", "true");
+    note.textContent = P.ui[lang].preparing.replace("{n}", 0);
+    Promise.all(list.map(function (name) {
+      return fetch("/press/" + name).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); }).then(function (b) {
+        note.textContent = P.ui[lang].preparing.replace("{n}", Math.round(++done / list.length * 100));
+        return { name: name, data: new Uint8Array(b) };
+      });
+    })).then(function (files) {
+      var url = URL.createObjectURL(zip(files.concat(["en", "pt", "es"].map(bioFile))));
+      var a = document.createElement("a");
+      a.href = url; a.download = "nina-and-matheus-press-kit.zip";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      note.textContent = P.ui[lang].allNote.replace("{mb}", P.zipMb);
+    }).catch(function () { note.textContent = P.ui[lang].failed; })
+      .then(function () { btn.removeAttribute("aria-busy"); });
+  });
   draw();
 })();

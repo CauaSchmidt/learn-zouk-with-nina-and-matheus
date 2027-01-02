@@ -32,7 +32,7 @@ Cursos, vídeos e contatos: edite só o `data.js`. As instruções estão no com
 
 - **Painel (`painel/`):** lê e salva pela `/api/`, que fica no `_worker.js`. As versões antigas da agenda ficam guardadas no banco. Precisa, no projeto da Cloudflare (Settings), do banco D1 ligado com o nome `DB` e do segredo `PAINEL_SENHA` (12 caracteres ou mais). Trocar a senha desconecta todo mundo.
 - **Convite:** os botões "Invite us" abrem um formulário que monta a mensagem e abre o WhatsApp ou o e-mail. Nada fica guardado no site.
-- **Material para eventos (`press/`):** textos e lista de fotos em `press/textos.js`. O zip é refeito pelo `montar.mjs`. Link em português: `/press/?lang=pt`.
+- **Material para eventos (`press/`):** textos e lista de fotos em `press/textos.js`. O zip do "Baixar tudo" é montado na hora, no navegador de quem clica. Link em português: `/press/?lang=pt`.
 - **Calendário para assinar:** `/calendar.ics`, gerado da mesma agenda.
 - **`_routes.json`:** só `/agenda.js`, `/calendar.ics` e `/api/*` passam pelo servidor; o resto do site é arquivo parado.
 
@@ -42,7 +42,7 @@ Cursos, vídeos e contatos: edite só o `data.js`. As instruções estão no com
 node montar.mjs 20270102-1
 ```
 
-Troca o `?v=` em todas as páginas, refaz o material para eventos, cria `pt/` e `es/` e gera o `publicar.zip` na pasta de cima. É esse zip que vai para a Cloudflare. Os passos manuais abaixo ficam como explicação.
+Troca o `?v=` em todas as páginas, copia as fotos em alta do material, cria `pt/` e `es/` e gera o `publicar.zip` na pasta de cima. É esse zip que vai para a Cloudflare. Os passos manuais abaixo ficam como explicação.
 
 ## Ao publicar uma mudança
 
